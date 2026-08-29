@@ -3,19 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f111a" />
+  <meta name="theme-color" content="#0a0c16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Pakijangan Runner - Rolling Edition</title>
+  <title>Pakijangan Cyber Runner 2024</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
+      --bg-dark: #070913;
+      --panel-bg: rgba(18, 22, 38, 0.75);
+      --neon-cyan: #00f2fe;
+      --neon-blue: #4facfe;
+      --neon-pink: #ff0844;
+      --neon-orange: #ffb199;
+      --neon-yellow: #f6d365;
+      --neon-green: #00f5a0;
     }
 
     * {
@@ -33,9 +41,13 @@
       height: 100%;
       min-height: 100vh;
       min-height: -webkit-fill-available;
-      background-color: #0f111a;
-      color: #f1f2f6;
-      font-family: 'Outfit', sans-serif;
+      background: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(79, 172, 254, 0.12) 0%, transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(255, 8, 68, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(0, 245, 160, 0.06) 0%, transparent 50%);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow: hidden;
       position: fixed;
       touch-action: none;
@@ -46,257 +58,287 @@
       flex-direction: column;
       width: 100%;
       height: 100%;
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: calc(8px + var(--safe-top)) calc(12px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(12px + var(--safe-left));
+      padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(14px + var(--safe-left));
       box-sizing: border-box;
       justify-content: space-between;
     }
 
-    /* Top Bar Header */
+    /* Modern Glass Header */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 100%;
       flex-shrink: 0;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      margin-bottom: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: #111;
-      border: 1.5px solid #485460;
+      background: #000;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 14px rgba(0, 242, 254, 0.4);
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
     }
 
     .brand-text h1 {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 11px;
-      color: #ffffff;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #fff, #a1c4fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
     }
 
     .brand-text p {
       font-size: 10px;
-      color: #a4b0be;
+      color: rgba(255, 255, 255, 0.5);
       font-weight: 600;
+      letter-spacing: 0.5px;
     }
 
     .hud-metrics {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
+      gap: 8px;
     }
 
-    .pill {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: #1e2433;
-      border: 1px solid #2f3542;
+    .stat-pill {
       display: flex;
       align-items: center;
-      gap: 4px;
-      white-space: nowrap;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .pill.coins span { color: #ffd32a; }
-    .pill.score span { color: #fffa65; }
-    .pill.hi { display: flex; color: #8da2b5; }
-    .pill.hi span { color: #ffffff; }
+    .stat-pill.coins {
+      color: #ffd32a;
+      border-color: rgba(255, 211, 42, 0.25);
+      background: rgba(255, 211, 42, 0.08);
+    }
 
-    /* Canvas Game Container */
-    .canvas-container {
+    .stat-pill.hi {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .stat-pill.hi span { color: #fff; }
+
+    .stat-pill.score {
+      color: var(--neon-cyan);
+      border-color: rgba(0, 242, 254, 0.3);
+      background: rgba(0, 242, 254, 0.08);
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+    }
+
+    /* Game Arena Container */
+    .arena-container {
       position: relative;
       width: 100%;
       flex: 1;
-      min-height: 180px;
-      max-height: 480px;
+      min-height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 14px;
+      border-radius: 20px;
       overflow: hidden;
       background: #000;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-      border: 2px solid #2f3542;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6), inset 0 0 50px rgba(0, 242, 254, 0.05);
     }
 
     #gameCanvas {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: contain;
+      object-fit: cover;
     }
 
-    .active-powerups {
+    /* Active Buff / Powerup Floating HUD */
+    .hud-powers {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 14px;
+      left: 16px;
       display: flex;
-      gap: 6px;
+      flex-direction: column;
+      gap: 8px;
       pointer-events: none;
       z-index: 10;
     }
 
-    .power-tag {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      color: #fff;
+    .power-badge {
       display: none;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      animation: blink 0.7s infinite alternate;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      animation: floatBadge 1s infinite alternate ease-in-out;
     }
 
-    .power-tag.shield {
-      background: rgba(9, 132, 227, 0.9);
-      border: 1px solid #74b9ff;
+    .power-badge.shield {
+      background: rgba(0, 168, 255, 0.85);
+      border: 1px solid #00f2fe;
+      color: #fff;
     }
 
-    .power-tag.nitro {
-      background: rgba(232, 65, 24, 0.9);
-      border: 1px solid #ff7675;
+    .power-badge.nitro {
+      background: rgba(255, 71, 87, 0.85);
+      border: 1px solid #ff6b81;
+      color: #fff;
     }
 
-    @keyframes blink {
-      from { transform: scale(0.96); opacity: 0.85; }
-      to { transform: scale(1.02); opacity: 1; }
+    @keyframes floatBadge {
+      from { transform: translateY(0); }
+      to { transform: translateY(-3px); }
     }
 
-    /* Mobile Controls Section (Settled & Responsive) */
-    .touch-controls {
+    /* Modern Tactile Gamepad Controls */
+    .gamepad-area {
       display: flex;
       width: 100%;
-      gap: 12px;
-      margin-top: 8px;
+      gap: 14px;
+      margin-top: 10px;
       flex-shrink: 0;
     }
 
-    .touch-btn {
+    .pad-btn {
       flex: 1;
-      height: 64px;
-      background: linear-gradient(180deg, #2f3542 0%, #1e2433 100%);
-      border: 2px solid #57606f;
-      border-radius: 14px;
-      color: #ffffff;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 13px;
+      height: 72px;
+      border-radius: 18px;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      box-shadow: 0 4px 0 #151a24, 0 6px 14px rgba(0,0,0,0.4);
+      gap: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
       cursor: pointer;
       touch-action: none;
-      transition: transform 0.05s ease, background 0.05s ease;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .touch-btn:active, .touch-btn.active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #151a24, 0 2px 8px rgba(0,0,0,0.3);
-      background: linear-gradient(180deg, #57606f 0%, #2f3542 100%);
+    .pad-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
-    .touch-btn.jump-btn {
-      border-color: #3742fa;
-      background: linear-gradient(180deg, #3742fa 0%, #1e272e 100%);
+    .pad-btn.jump {
+      background: linear-gradient(180deg, #1e58ea 0%, #0d2b7a 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #071746, 0 12px 25px rgba(30, 88, 234, 0.4);
     }
 
-    .touch-btn.jump-btn:active, .touch-btn.jump-btn.active {
-      background: linear-gradient(180deg, #5352ed 0%, #2f3542 100%);
+    .pad-btn.jump:active, .pad-btn.jump.active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #071746, 0 4px 12px rgba(30, 88, 234, 0.3);
+      background: linear-gradient(180deg, #2765ff 0%, #10338f 100%);
     }
 
-    .touch-btn.duck-btn {
-      border-color: #ff6348;
-      background: linear-gradient(180deg, #4b4b4b 0%, #1e2433 100%);
+    .pad-btn.duck {
+      background: linear-gradient(180deg, #e83a59 0%, #7d1729 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #470a14, 0 12px 25px rgba(232, 58, 89, 0.35);
     }
 
-    .touch-btn.duck-btn:active, .touch-btn.duck-btn.active {
-      background: linear-gradient(180deg, #eb4d4b 0%, #2f3542 100%);
+    .pad-btn.duck:active, .pad-btn.duck.active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #470a14, 0 4px 12px rgba(232, 58, 89, 0.25);
+      background: linear-gradient(180deg, #ff4d6d 0%, #991c32 100%);
     }
 
-    .desktop-hint {
+    .btn-icon {
+      font-size: 22px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .btn-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.75;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .footer-bar {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 11px;
-      color: #747d8c;
-      margin-top: 4px;
-      width: 100%;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 6px;
+      padding: 0 4px;
     }
 
-    .key-badge {
-      background: #2f3542;
-      color: #f1f2f6;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: monospace;
-      font-size: 10px;
+    .footer-bar a {
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-weight: 700;
     }
 
-    /* Extra Small Screen Adjustments */
     @media (max-width: 480px) {
       .app-viewport {
         padding: calc(6px + var(--safe-top)) 10px calc(8px + var(--safe-bottom)) 10px;
       }
-      .brand-logo {
-        width: 30px;
-        height: 30px;
-      }
-      .brand-text h1 {
-        font-size: 9px;
-      }
-      .brand-text p {
-        font-size: 9px;
-      }
-      .pill {
-        font-size: 8.5px;
-        padding: 5px 7px;
-        gap: 3px;
-      }
-      .pill.hi {
-        display: none; /* Hide HI in super small viewport to avoid clutter */
-      }
-      .touch-btn {
-        height: 56px;
-        font-size: 11px;
-        border-radius: 12px;
-      }
-      .desktop-hint {
-        display: none;
-      }
-    }
-
-    /* Landscape Mobile support */
-    @media (max-height: 480px) and (orientation: landscape) {
-      .app-viewport {
-        padding: calc(4px + var(--safe-top)) calc(8px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(8px + var(--safe-left));
-      }
       .top-bar {
-        margin-bottom: 2px;
+        padding: 8px 10px;
       }
-      .touch-controls {
-        margin-top: 4px;
-      }
-      .touch-btn {
-        height: 44px;
+      .brand-logo { width: 32px; height: 32px; }
+      .brand-text h1 { font-size: 12px; }
+      .brand-text p { font-size: 9px; }
+      .stat-pill {
         font-size: 10px;
+        padding: 5px 8px;
+        gap: 4px;
       }
+      .stat-pill.hi { display: none; }
+      .pad-btn {
+        height: 62px;
+        font-size: 13px;
+        border-radius: 14px;
+      }
+      .btn-icon { font-size: 18px; }
+      .footer-bar { display: none; }
     }
   </style>
 </head>
@@ -308,38 +350,46 @@
         <img src="logo.png" alt="Logo" class="brand-logo" />
         <div class="brand-text">
           <h1>PAKIJANGAN</h1>
-          <p>Kidul Gill 2024</p>
+          <p>KIDUL GILL &bull; 2024</p>
         </div>
       </div>
       <div class="hud-metrics">
-        <div class="pill coins">🪙 <span id="coinCount">0</span></div>
-        <div class="pill hi">HI <span id="hiScore">00000</span></div>
-        <div class="pill score">⭐ <span id="currentScore">00000</span></div>
+        <div class="stat-pill coins">🪙 <span id="coinCount">0</span></div>
+        <div class="stat-pill hi">HI <span id="hiScore">00000</span></div>
+        <div class="stat-pill score">⭐ <span id="currentScore">00000</span></div>
       </div>
     </header>
 
-    <!-- Game Viewport -->
-    <main class="canvas-container" id="canvasContainer">
-      <canvas id="gameCanvas" width="860" height="340"></canvas>
-      <div class="active-powerups">
-        <div id="shieldHud" class="power-tag shield">🛡️ SHIELD</div>
-        <div id="boostHud" class="power-tag nitro">🔥 NITRO</div>
+    <!-- Canvas Game Arena -->
+    <main class="arena-container" id="arenaContainer">
+      <canvas id="gameCanvas" width="960" height="380"></canvas>
+      <div class="hud-powers">
+        <div id="shieldHud" class="power-badge shield">🛡️ SHIELD AKTIF</div>
+        <div id="boostHud" class="power-badge nitro">🔥 NITRO SPEED</div>
       </div>
     </main>
 
-    <!-- Settled Mobile Touch Controls -->
-    <section class="touch-controls">
-      <button class="touch-btn jump-btn" id="btnJump">
-        <span>🚀</span> LOMPAT
+    <!-- Tactile Gamepad Controls -->
+    <section class="gamepad-area">
+      <button class="pad-btn jump" id="btnJump">
+        <span class="btn-icon">🚀</span>
+        <div>
+          <span>LOMPAT</span>
+          <span class="btn-sub">Double Jump (2x)</span>
+        </div>
       </button>
-      <button class="touch-btn duck-btn" id="btnDuck">
-        <span>🛡️</span> MERUNDUK
+      <button class="pad-btn duck" id="btnDuck">
+        <span class="btn-icon">🛡️</span>
+        <div>
+          <span>MERUNDUK</span>
+          <span class="btn-sub">Tahan Duck</span>
+        </div>
       </button>
     </section>
 
-    <footer class="desktop-hint">
-      <div>Keyboard: <span class="key-badge">SPASI / ▲</span> Lompat (2x Jump) &bull; <span class="key-badge">▼</span> Tunduk</div>
-      <div>peduli.sangkolo.my.id</div>
+    <footer class="footer-bar">
+      <div>🎮 <strong>PC:</strong> [SPASI / ▲] Lompat &bull; [▼] Duck</div>
+      <div><a href="https://peduli.sangkolo.my.id">peduli.sangkolo.my.id</a></div>
     </footer>
   </div>
 
@@ -353,9 +403,9 @@
     const boostHud = document.getElementById('boostHud');
     const btnJump = document.getElementById('btnJump');
     const btnDuck = document.getElementById('btnDuck');
-    const canvasContainer = document.getElementById('canvasContainer');
+    const arenaContainer = document.getElementById('arenaContainer');
 
-    // Prevent default pull-to-refresh & pinch zoom gestures
+    // Prevent zoom/pull gestures on mobile
     document.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
     document.addEventListener('gesturestart', (e) => { e.preventDefault(); });
 
@@ -387,46 +437,46 @@
       } catch (e) {}
     }
 
-    function sfxJump() { playTone(160, 'square', 0.12, 0.15, 480); }
-    function sfxDoubleJump() { playTone(300, 'sine', 0.14, 0.18, 750); }
-    function sfxCoin() { playTone(987.77, 'sine', 0.1, 0.15, 1318.5); }
-    function sfxShield() { playTone(440, 'triangle', 0.25, 0.2, 880); }
-    function sfxHit() { playTone(180, 'sawtooth', 0.28, 0.3, 35); }
+    function sfxJump() { playTone(160, 'triangle', 0.14, 0.2, 520); }
+    function sfxDoubleJump() { playTone(320, 'sine', 0.16, 0.25, 820); }
+    function sfxCoin() { playTone(987.77, 'sine', 0.1, 0.18, 1318.5); }
+    function sfxShield() { playTone(440, 'triangle', 0.25, 0.22, 880); }
+    function sfxHit() { playTone(180, 'sawtooth', 0.28, 0.35, 35); }
     function sfxMilestone() {
       playTone(523.25, 'sine', 0.08, 0.15);
       setTimeout(() => playTone(659.25, 'sine', 0.08, 0.15), 90);
-      setTimeout(() => playTone(783.99, 'sine', 0.14, 0.15), 180);
+      setTimeout(() => playTone(783.99, 'sine', 0.14, 0.18), 180);
     }
 
     // Logo image
     const logoImg = new Image();
     logoImg.src = 'logo.png';
 
-    // Game variables
+    // Game Variables
     let state = 'START'; // START, RUNNING, GAMEOVER
     let score = 0;
     let coins = 0;
     let hiScore = localStorage.getItem('pakijangan_hi') || 0;
     hiScoreElem.innerText = String(Math.floor(hiScore)).padStart(5, '0');
 
-    let baseSpeed = 6.2;
+    let baseSpeed = 6.8;
     let currentSpeed = baseSpeed;
     let distance = 0;
     let lastMilestone = 0;
 
-    const groundY = 265;
+    const groundY = 295;
 
-    // Day/Night Theme Cycle
-    let dayCycle = 0;
+    // Day/Night and Cyber Theme Progression
+    let gameTime = 0;
 
     // Rolling Player
     const player = {
-      x: 70,
-      y: groundY - 50,
-      radius: 25,
+      x: 80,
+      y: groundY - 56,
+      radius: 28,
       vy: 0,
-      gravity: 0.76,
-      jumpPower: -13.6,
+      gravity: 0.78,
+      jumpPower: -14.2,
       jumpCount: 0,
       maxJumps: 2,
       isGrounded: true,
@@ -437,8 +487,8 @@
       invulnerableTimer: 0,
 
       reset() {
-        this.x = 70;
-        this.radius = 25;
+        this.x = 80;
+        this.radius = 28;
         this.y = groundY - this.radius * 2;
         this.vy = 0;
         this.jumpCount = 0;
@@ -453,7 +503,7 @@
       jump() {
         if (this.jumpCount < this.maxJumps) {
           this.jumpCount++;
-          this.vy = this.jumpCount === 1 ? this.jumpPower : this.jumpPower * 0.88;
+          this.vy = this.jumpCount === 1 ? this.jumpPower : this.jumpPower * 0.9;
           this.isGrounded = false;
           if (this.jumpCount === 1) sfxJump();
           else sfxDoubleJump();
@@ -462,9 +512,9 @@
             type: 'ring',
             x: this.x + this.radius,
             y: this.y + this.radius * 2,
-            radius: 4,
-            maxRadius: 28,
-            color: this.jumpCount === 1 ? 'rgba(200,200,200,0.6)' : 'rgba(255,215,0,0.8)',
+            radius: 6,
+            maxRadius: 36,
+            color: this.jumpCount === 1 ? 'rgba(0, 242, 254, 0.8)' : 'rgba(255, 8, 68, 0.9)',
             life: 1
           });
         }
@@ -478,9 +528,9 @@
         this.rotation += (activeSpeed / this.radius);
 
         if (this.isDucking && this.isGrounded) {
-          this.radius = 16;
+          this.radius = 18;
         } else {
-          this.radius = 25;
+          this.radius = 28;
         }
 
         this.vy += this.gravity;
@@ -494,15 +544,16 @@
           this.jumpCount = 0;
         }
 
-        if (this.isGrounded && Math.random() < (this.boostTimer > 0 ? 0.9 : 0.25)) {
+        // Particle sparks when rolling or boosting
+        if (this.isGrounded && Math.random() < (this.boostTimer > 0 ? 0.9 : 0.3)) {
           particles.push({
-            type: 'dust',
-            x: this.x,
+            type: 'spark',
+            x: this.x + 4,
             y: groundY - 2,
-            vx: (Math.random() - 0.5) * 2 - currentSpeed * 0.4,
-            vy: -Math.random() * 2.5,
+            vx: (Math.random() - 0.5) * 3 - currentSpeed * 0.5,
+            vy: -Math.random() * 3,
             size: Math.random() * 3 + 2,
-            color: this.boostTimer > 0 ? '#ff7675' : '#888',
+            color: this.boostTimer > 0 ? '#ff0844' : '#00f2fe',
             life: 1
           });
         }
@@ -512,37 +563,44 @@
         const cx = this.x + this.radius;
         const cy = this.y + this.radius;
 
-        // Shield
-        if (this.hasShield) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cx, cy, this.radius + 8, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(0, 168, 255, ${0.6 + Math.sin(Date.now() * 0.008) * 0.3})`;
-          ctx.lineWidth = 3;
-          ctx.stroke();
-          ctx.fillStyle = 'rgba(0, 168, 255, 0.15)';
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Nitro trail
+        // Draw Energy Trail
         if (this.boostTimer > 0) {
           ctx.save();
           ctx.beginPath();
-          ctx.arc(cx - this.radius * 1.2, cy, 14, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(235, 77, 75, 0.6)';
+          ctx.arc(cx - this.radius * 1.3, cy, this.radius * 0.9, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 8, 68, 0.4)';
+          ctx.filter = 'blur(6px)';
           ctx.fill();
           ctx.restore();
         }
 
-        // Rolling logo
+        // Shield Bubble Aura
+        if (this.hasShield) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, this.radius + 10, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(0, 242, 254, ${0.7 + Math.sin(Date.now() * 0.01) * 0.3})`;
+          ctx.lineWidth = 3.5;
+          ctx.shadowColor = '#00f2fe';
+          ctx.shadowBlur = 15;
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(0, 242, 254, 0.15)';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Rolling Badge
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(this.rotation);
 
         if (this.invulnerableTimer > 0 && Math.floor(Date.now() / 60) % 2 === 0) {
-          ctx.globalAlpha = 0.5;
+          ctx.globalAlpha = 0.4;
         }
+
+        // Outer glow
+        ctx.shadowColor = this.boostTimer > 0 ? '#ff0844' : 'rgba(0, 242, 254, 0.5)';
+        ctx.shadowBlur = 12;
 
         if (logoImg.complete && logoImg.naturalWidth > 0) {
           ctx.drawImage(logoImg, -this.radius, -this.radius, this.radius * 2, this.radius * 2);
@@ -556,43 +614,34 @@
       }
     };
 
-    // Arrays
+    // Environment & Lists
     let obstacles = [];
     let items = [];
     let particles = [];
-    let clouds = [];
     let stars = [];
-    let mountains = [];
+    let cityTowers = [];
     let nextObstacleTimer = 0;
     let nextItemTimer = 0;
 
     function initBackground() {
-      clouds = [];
-      for (let i = 0; i < 5; i++) {
-        clouds.push({
-          x: Math.random() * canvas.width,
-          y: 25 + Math.random() * 90,
-          speed: 0.4 + Math.random() * 0.6,
-          scale: 0.7 + Math.random() * 0.6
-        });
-      }
-
       stars = [];
-      for (let i = 0; i < 35; i++) {
+      for (let i = 0; i < 45; i++) {
         stars.push({
           x: Math.random() * canvas.width,
-          y: Math.random() * (groundY - 60),
+          y: Math.random() * (groundY - 80),
           size: Math.random() * 2 + 1,
           alpha: Math.random()
         });
       }
 
-      mountains = [];
-      for (let x = 0; x < canvas.width + 200; x += 140) {
-        mountains.push({
+      cityTowers = [];
+      for (let x = 0; x < canvas.width + 250; x += 60) {
+        cityTowers.push({
           x: x,
-          w: 160 + Math.random() * 80,
-          h: 40 + Math.random() * 50
+          w: 45 + Math.random() * 35,
+          h: 60 + Math.random() * 120,
+          color: Math.random() > 0.5 ? 'rgba(25, 30, 60, 0.85)' : 'rgba(15, 20, 45, 0.9)',
+          windows: Math.random() > 0.3
         });
       }
     }
@@ -600,83 +649,83 @@
     function spawnObstacle() {
       const p = Math.random();
 
-      if (score > 250 && p < 0.24) {
-        // Low Flying Drone
+      if (score > 250 && p < 0.26) {
+        // Laser Drone (Must duck under)
         obstacles.push({
-          type: 'flyer_low',
-          x: canvas.width + 30,
-          y: groundY - 32,
-          w: 30,
-          h: 18,
+          type: 'laser_drone',
+          x: canvas.width + 40,
+          y: groundY - 36,
+          w: 36,
+          h: 22,
           phase: 0
         });
-      } else if (score > 150 && p < 0.42) {
-        // Rolling Hazard
+      } else if (score > 150 && p < 0.44) {
+        // Cyber Spiked Wheel (Fast Rolling)
         obstacles.push({
-          type: 'rolling_hazard',
-          x: canvas.width + 30,
-          y: groundY - 26,
-          radius: 13,
-          w: 26,
-          h: 26,
-          extraSpeed: 1.8,
+          type: 'cyber_wheel',
+          x: canvas.width + 40,
+          y: groundY - 28,
+          radius: 14,
+          w: 28,
+          h: 28,
+          extraSpeed: 2.2,
           rot: 0
         });
-      } else if (score > 400 && p < 0.60) {
-        // High Flying Bird
+      } else if (score > 350 && p < 0.62) {
+        // High Neon Bird
         obstacles.push({
-          type: 'flyer_mid',
-          x: canvas.width + 30,
-          y: groundY - 68,
-          w: 34,
-          h: 20,
+          type: 'neon_bird',
+          x: canvas.width + 40,
+          y: groundY - 76,
+          w: 38,
+          h: 22,
           phase: 0
         });
-      } else if (score > 500 && p < 0.75) {
-        // Barrier
+      } else if (score > 500 && p < 0.78) {
+        // Cyber Barrier Double
         obstacles.push({
-          type: 'barrier_double',
-          x: canvas.width + 30,
-          y: groundY - 42,
-          w: 48,
-          h: 42
+          type: 'neon_barrier',
+          x: canvas.width + 40,
+          y: groundY - 48,
+          w: 52,
+          h: 48
         });
       } else {
-        // Cactus
+        // Neon Spikes / Crystal Pillars
         const count = score > 600 ? (Math.random() < 0.4 ? 3 : 2) : (score > 200 ? (Math.random() < 0.5 ? 2 : 1) : 1);
         obstacles.push({
-          type: 'cactus',
-          x: canvas.width + 30,
-          y: groundY - (34 + Math.random() * 8),
-          w: count * 16 + (count - 1) * 3,
-          h: 36 + Math.random() * 8,
+          type: 'crystal_spike',
+          x: canvas.width + 40,
+          y: groundY - 42,
+          w: count * 18 + (count - 1) * 4,
+          h: 42,
           count: count
         });
       }
     }
 
     function spawnItems() {
-      const isPowerup = Math.random() < 0.25;
+      const isPowerup = Math.random() < 0.28;
       if (isPowerup) {
-        const type = Math.random() < 0.65 ? 'shield' : 'boost';
+        const type = Math.random() < 0.6 ? 'shield' : 'boost';
         items.push({
           type: type,
-          x: canvas.width + 20,
-          y: groundY - (50 + Math.random() * 50),
-          w: 22,
-          h: 22,
+          x: canvas.width + 30,
+          y: groundY - (60 + Math.random() * 60),
+          w: 26,
+          h: 26,
           floatPhase: Math.random() * Math.PI
         });
       } else {
         const coinCount = Math.floor(Math.random() * 3) + 1;
-        const startY = groundY - (40 + Math.random() * 50);
+        const startY = groundY - (45 + Math.random() * 55);
         for (let i = 0; i < coinCount; i++) {
           items.push({
             type: 'coin',
-            x: canvas.width + 20 + i * 28,
-            y: startY - Math.sin((i / 2) * Math.PI) * 25,
-            w: 16,
-            h: 16,
+            x: canvas.width + 30 + i * 32,
+            y: startY - Math.sin((i / 2) * Math.PI) * 28,
+            w: 20,
+            h: 20,
             rot: 0
           });
         }
@@ -684,10 +733,10 @@
     }
 
     function checkCollision(p, obs) {
-      const px = p.x + 4;
-      const py = p.y + 4;
-      const pw = p.radius * 2 - 8;
-      const ph = p.radius * 2 - 8;
+      const px = p.x + 5;
+      const py = p.y + 5;
+      const pw = p.radius * 2 - 10;
+      const ph = p.radius * 2 - 10;
 
       const ox = obs.x + 3;
       const oy = obs.y + 3;
@@ -710,7 +759,6 @@
       distance = 0;
       currentSpeed = baseSpeed;
       lastMilestone = 0;
-      dayCycle = 0;
       obstacles = [];
       items = [];
       particles = [];
@@ -723,6 +771,7 @@
     function update() {
       if (state !== 'RUNNING') return;
 
+      gameTime++;
       const activeSpeed = player.boostTimer > 0 ? currentSpeed * 1.5 : currentSpeed;
       distance += activeSpeed;
       score = Math.floor(distance / 8);
@@ -733,68 +782,61 @@
         sfxMilestone();
       }
 
-      currentSpeed = baseSpeed + Math.min(score * 0.005, 8.5);
-      dayCycle = (Math.sin(distance * 0.0006) + 1) / 2;
-
+      currentSpeed = baseSpeed + Math.min(score * 0.006, 9.0);
       player.update();
 
-      shieldHud.style.display = player.hasShield ? 'block' : 'none';
-      boostHud.style.display = player.boostTimer > 0 ? 'block' : 'none';
+      // Update Powerup Indicators
+      shieldHud.style.display = player.hasShield ? 'flex' : 'none';
+      boostHud.style.display = player.boostTimer > 0 ? 'flex' : 'none';
 
-      mountains.forEach(m => {
-        m.x -= activeSpeed * 0.15;
-        if (m.x + m.w < 0) m.x = canvas.width + Math.random() * 50;
+      // Background buildings scroll
+      cityTowers.forEach(t => {
+        t.x -= activeSpeed * 0.2;
+        if (t.x + t.w < 0) t.x = canvas.width + Math.random() * 40;
       });
 
-      clouds.forEach(c => {
-        c.x -= c.speed + activeSpeed * 0.1;
-        if (c.x < -100) {
-          c.x = canvas.width + 50;
-          c.y = 25 + Math.random() * 90;
-        }
-      });
-
+      // Spawn timers
       nextObstacleTimer--;
       if (nextObstacleTimer <= 0) {
         spawnObstacle();
-        const minGap = Math.max(45, 105 - currentSpeed * 4);
-        nextObstacleTimer = minGap + Math.random() * 55;
+        const minGap = Math.max(42, 100 - currentSpeed * 4);
+        nextObstacleTimer = minGap + Math.random() * 50;
       }
 
       nextItemTimer--;
       if (nextItemTimer <= 0) {
         spawnItems();
-        nextItemTimer = 90 + Math.random() * 120;
+        nextItemTimer = 85 + Math.random() * 110;
       }
 
-      // Items
+      // Update Items
       for (let i = items.length - 1; i >= 0; i--) {
         const item = items[i];
         item.x -= activeSpeed;
 
-        if (item.type === 'coin') item.rot += 0.1;
+        if (item.type === 'coin') item.rot += 0.12;
         else item.floatPhase += 0.08;
 
         const cx = player.x + player.radius;
         const cy = player.y + player.radius;
         const ix = item.x + item.w / 2;
-        const iy = item.y + item.h / 2 + (item.floatPhase ? Math.sin(item.floatPhase) * 4 : 0);
+        const iy = item.y + item.h / 2 + (item.floatPhase ? Math.sin(item.floatPhase) * 5 : 0);
         const dist = Math.hypot(cx - ix, cy - iy);
 
-        if (dist < player.radius + 12) {
+        if (dist < player.radius + 14) {
           if (item.type === 'coin') {
             coins += 1;
             distance += 80;
             coinElem.innerText = coins;
             sfxCoin();
-            for (let k = 0; k < 6; k++) {
+            for (let k = 0; k < 8; k++) {
               particles.push({
                 type: 'spark',
                 x: ix,
                 y: iy,
-                vx: (Math.random() - 0.5) * 6,
-                vy: (Math.random() - 0.5) * 6,
-                size: 3,
+                vx: (Math.random() - 0.5) * 8,
+                vy: (Math.random() - 0.5) * 8,
+                size: 4,
                 color: '#ffd32a',
                 life: 1
               });
@@ -802,15 +844,15 @@
           } else if (item.type === 'shield') {
             player.hasShield = true;
             sfxShield();
-            for (let k = 0; k < 10; k++) {
+            for (let k = 0; k < 12; k++) {
               particles.push({
                 type: 'spark',
                 x: ix,
                 y: iy,
-                vx: (Math.random() - 0.5) * 7,
-                vy: (Math.random() - 0.5) * 7,
+                vx: (Math.random() - 0.5) * 9,
+                vy: (Math.random() - 0.5) * 9,
                 size: 4,
-                color: '#70a1ff',
+                color: '#00f2fe',
                 life: 1
               });
             }
@@ -825,30 +867,30 @@
         if (item.x + item.w < -30) items.splice(i, 1);
       }
 
-      // Obstacles
+      // Update Obstacles
       for (let i = obstacles.length - 1; i >= 0; i--) {
         const obs = obstacles[i];
         const moveSpeed = activeSpeed + (obs.extraSpeed || 0);
         obs.x -= moveSpeed;
 
-        if (obs.type.startsWith('flyer')) {
+        if (obs.type === 'laser_drone' || obs.type === 'neon_bird') {
           obs.phase += 0.25;
-        } else if (obs.type === 'rolling_hazard') {
-          obs.rot -= 0.2;
+        } else if (obs.type === 'cyber_wheel') {
+          obs.rot -= 0.22;
         }
 
         if (checkCollision(player, obs)) {
           if (player.boostTimer > 0) {
             sfxHit();
-            for (let k = 0; k < 12; k++) {
+            for (let k = 0; k < 15; k++) {
               particles.push({
                 type: 'spark',
                 x: obs.x + obs.w / 2,
                 y: obs.y + obs.h / 2,
-                vx: (Math.random() - 0.5) * 10,
-                vy: (Math.random() - 0.5) * 10,
-                size: 4,
-                color: '#ff4757',
+                vx: (Math.random() - 0.5) * 12,
+                vy: (Math.random() - 0.5) * 12,
+                size: 5,
+                color: '#ff0844',
                 life: 1
               });
             }
@@ -860,15 +902,15 @@
             player.hasShield = false;
             player.invulnerableTimer = 40;
             sfxHit();
-            for (let k = 0; k < 15; k++) {
+            for (let k = 0; k < 18; k++) {
               particles.push({
                 type: 'spark',
                 x: player.x + player.radius,
                 y: player.y + player.radius,
-                vx: (Math.random() - 0.5) * 8,
-                vy: (Math.random() - 0.5) * 8,
+                vx: (Math.random() - 0.5) * 10,
+                vy: (Math.random() - 0.5) * 10,
                 size: 4,
-                color: '#70a1ff',
+                color: '#00f2fe',
                 life: 1
               });
             }
@@ -895,7 +937,7 @@
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         if (p.type === 'ring') {
-          p.radius += 1.8;
+          p.radius += 2.0;
           p.life -= 0.05;
         } else {
           p.x += p.vx || 0;
@@ -906,173 +948,228 @@
       }
     }
 
-    function lerpColor(a, b, amount) {
-      const ah = parseInt(a.replace(/#/g, ''), 16),
-            ar = ah >> 16, ag = (ah >> 8) & 0xff, ab = ah & 0xff,
-            bh = parseInt(b.replace(/#/g, ''), 16),
-            br = bh >> 16, bg = (bh >> 8) & 0xff, bb = bh & 0xff,
-            rr = ar + amount * (br - ar),
-            rg = ag + amount * (bg - ag),
-            rb = ab + amount * (bb - ab);
-      return `rgb(${Math.round(rr)}, ${Math.round(rg)}, ${Math.round(rb)})`;
-    }
-
+    // Render Canvas
     function draw() {
-      const dayColor = '#f5f6fa';
-      const nightColor = '#1e272e';
-      const currentBg = lerpColor(dayColor, nightColor, dayCycle);
-      ctx.fillStyle = currentBg;
+      // Background Cyber Synthwave Gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      bgGrad.addColorStop(0, '#0d1020');
+      bgGrad.addColorStop(0.65, '#161936');
+      bgGrad.addColorStop(1, '#05070e');
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      if (dayCycle > 0.3) {
-        ctx.fillStyle = `rgba(255, 255, 255, ${(dayCycle - 0.3) * 1.2})`;
-        stars.forEach(s => {
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      }
-
-      const mountainColor = lerpColor('#dcdde1', '#2f3640', dayCycle);
-      ctx.fillStyle = mountainColor;
-      mountains.forEach(m => {
+      // Distant Stars / Stardust
+      stars.forEach(s => {
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.4 + Math.sin(gameTime * 0.05 + s.alpha * 10) * 0.3})`;
         ctx.beginPath();
-        ctx.moveTo(m.x, groundY);
-        ctx.lineTo(m.x + m.w / 2, groundY - m.h);
-        ctx.lineTo(m.x + m.w, groundY);
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      const cloudColor = lerpColor('#ffffff', '#485460', dayCycle);
-      ctx.fillStyle = cloudColor;
-      clouds.forEach(c => {
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, 14 * c.scale, 0, Math.PI * 2);
-        ctx.arc(c.x + 12 * c.scale, c.y - 6 * c.scale, 16 * c.scale, 0, Math.PI * 2);
-        ctx.arc(c.x + 26 * c.scale, c.y, 12 * c.scale, 0, Math.PI * 2);
-        ctx.fill();
+      // Neon Sun / Moon in Background
+      const sunGrad = ctx.createRadialGradient(canvas.width / 2, groundY - 70, 10, canvas.width / 2, groundY - 70, 70);
+      sunGrad.addColorStop(0, 'rgba(255, 8, 68, 0.4)');
+      sunGrad.addColorStop(0.5, 'rgba(255, 177, 153, 0.15)');
+      sunGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, groundY - 70, 70, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cyber City Silhouettes
+      cityTowers.forEach(t => {
+        ctx.fillStyle = t.color;
+        ctx.fillRect(t.x, groundY - t.h, t.w, t.h);
+        if (t.windows) {
+          ctx.fillStyle = 'rgba(0, 242, 254, 0.25)';
+          for (let wy = groundY - t.h + 10; wy < groundY - 10; wy += 14) {
+            ctx.fillRect(t.x + 8, wy, 4, 6);
+            ctx.fillRect(t.x + t.w - 12, wy, 4, 6);
+          }
+        }
       });
 
-      const groundLineColor = lerpColor('#2f3542', '#718093', dayCycle);
-      ctx.strokeStyle = groundLineColor;
-      ctx.lineWidth = 2;
+      // Neon Grid Ground Horizon
+      ctx.strokeStyle = '#00f2fe';
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = '#00f2fe';
+      ctx.shadowBlur = 10;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
       ctx.lineTo(canvas.width, groundY);
       ctx.stroke();
+      ctx.shadowBlur = 0;
 
-      ctx.fillStyle = lerpColor('#747d8c', '#57606f', dayCycle);
-      const shift = (distance) % 40;
-      for (let x = -shift; x < canvas.width; x += 30) {
-        ctx.fillRect(x, groundY + 8, 8, 2);
-        ctx.fillRect(x + 14, groundY + 18, 4, 2);
+      // Perspective Speed Lines on Floor
+      const floorGrad = ctx.createLinearGradient(0, groundY, 0, canvas.height);
+      floorGrad.addColorStop(0, 'rgba(0, 242, 254, 0.15)');
+      floorGrad.addColorStop(1, 'rgba(255, 8, 68, 0.05)');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+
+      // Floor grid moving lines
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.35)';
+      ctx.lineWidth = 1.5;
+      const shift = (distance * 1.2) % 40;
+      for (let x = -shift; x < canvas.width; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, groundY);
+        ctx.lineTo(x - 20, canvas.height);
+        ctx.stroke();
       }
 
-      // Items
+      // Draw Items (Neon Coin & Powerups)
       items.forEach(it => {
-        const iy = it.y + (it.floatPhase ? Math.sin(it.floatPhase) * 4 : 0);
+        const iy = it.y + (it.floatPhase ? Math.sin(it.floatPhase) * 5 : 0);
         if (it.type === 'coin') {
           ctx.save();
           ctx.translate(it.x + it.w / 2, iy + it.h / 2);
           ctx.scale(Math.cos(it.rot), 1);
           ctx.fillStyle = '#ffd32a';
+          ctx.shadowColor = '#ffd32a';
+          ctx.shadowBlur = 10;
           ctx.beginPath();
-          ctx.arc(0, 0, 9, 0, Math.PI * 2);
+          ctx.arc(0, 0, 11, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = '#d4ac0d';
+          ctx.strokeStyle = '#fff';
           ctx.lineWidth = 2;
           ctx.stroke();
-          ctx.fillStyle = '#b7950b';
-          ctx.font = 'bold 9px monospace';
+          ctx.fillStyle = '#000';
+          ctx.font = '900 11px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('P', 0, 3);
+          ctx.fillText('P', 0, 4);
           ctx.restore();
         } else if (it.type === 'shield') {
           ctx.save();
           ctx.translate(it.x + it.w / 2, iy + it.h / 2);
-          ctx.fillStyle = '#0984e3';
+          ctx.fillStyle = '#00f2fe';
+          ctx.shadowColor = '#00f2fe';
+          ctx.shadowBlur = 12;
           ctx.beginPath();
-          ctx.arc(0, 0, 11, 0, Math.PI * 2);
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = '#fff';
-          ctx.font = '11px sans-serif';
+          ctx.fillStyle = '#000';
+          ctx.font = '13px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('🛡️', 0, 4);
+          ctx.fillText('🛡️', 0, 5);
           ctx.restore();
         } else if (it.type === 'boost') {
           ctx.save();
           ctx.translate(it.x + it.w / 2, iy + it.h / 2);
-          ctx.fillStyle = '#eb4d4b';
+          ctx.fillStyle = '#ff0844';
+          ctx.shadowColor = '#ff0844';
+          ctx.shadowBlur = 14;
           ctx.beginPath();
-          ctx.arc(0, 0, 11, 0, Math.PI * 2);
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = '#fff';
-          ctx.font = '11px sans-serif';
+          ctx.font = '13px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('🔥', 0, 4);
+          ctx.fillText('🔥', 0, 5);
           ctx.restore();
         }
       });
 
-      // Obstacles
+      // Draw Obstacles
       obstacles.forEach(obs => {
-        if (obs.type === 'cactus') {
-          ctx.fillStyle = lerpColor('#2d3436', '#f1f2f6', dayCycle * 0.7);
+        if (obs.type === 'crystal_spike') {
+          // Glowing Neon Crystals
+          ctx.save();
+          ctx.fillStyle = '#ff0844';
+          ctx.strokeStyle = '#ffb199';
+          ctx.lineWidth = 2;
+          ctx.shadowColor = '#ff0844';
+          ctx.shadowBlur = 12;
           for (let k = 0; k < obs.count; k++) {
-            const ox = obs.x + k * 18;
+            const ox = obs.x + k * 20;
+            const oy = groundY;
             const oh = obs.h;
-            const oy = groundY - oh;
-            ctx.fillRect(ox + 5, oy, 6, oh);
-            ctx.fillRect(ox + 6, oy - 2, 4, 2);
-            ctx.fillRect(ox + 1, oy + 10, 4, 9);
-            ctx.fillRect(ox + 11, oy + 14, 4, 9);
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(ox + 9, oy - oh);
+            ctx.lineTo(ox + 18, oy);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
           }
-        } else if (obs.type === 'rolling_hazard') {
+          ctx.restore();
+        } else if (obs.type === 'cyber_wheel') {
+          // Rolling Spiked Wheel
           ctx.save();
           ctx.translate(obs.x + obs.radius, obs.y + obs.radius);
           ctx.rotate(obs.rot);
-          ctx.fillStyle = '#e84118';
+          ctx.fillStyle = '#ff4757';
+          ctx.shadowColor = '#ff4757';
+          ctx.shadowBlur = 10;
           ctx.beginPath();
           ctx.arc(0, 0, obs.radius, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = '#2f3542';
+          ctx.strokeStyle = '#fff';
           ctx.lineWidth = 2;
           ctx.stroke();
-          ctx.fillStyle = '#2f3542';
+          // Spikes
+          ctx.fillStyle = '#fff';
           for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
-            ctx.fillRect(Math.cos(a) * (obs.radius - 2), Math.sin(a) * (obs.radius - 2), 4, 4);
+            ctx.fillRect(Math.cos(a) * (obs.radius - 2), Math.sin(a) * (obs.radius - 2), 5, 5);
           }
           ctx.restore();
-        } else if (obs.type === 'flyer_low' || obs.type === 'flyer_mid') {
+        } else if (obs.type === 'laser_drone') {
+          // Flying Laser Drone
+          ctx.save();
+          ctx.fillStyle = '#ff0844';
+          ctx.shadowColor = '#ff0844';
+          ctx.shadowBlur = 12;
+          ctx.fillRect(obs.x + 6, obs.y + 4, 24, 8);
+          ctx.fillStyle = '#00f2fe';
+          ctx.beginPath();
+          ctx.arc(obs.x + 18, obs.y + 8, 4, 0, Math.PI * 2);
+          ctx.fill();
+          // Laser Ray underneath
+          ctx.strokeStyle = 'rgba(255, 8, 68, 0.6)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(obs.x, obs.y - 2, obs.w, obs.h + 4);
+          ctx.restore();
+        } else if (obs.type === 'neon_bird') {
+          // Cyber Pterodactyl
           ctx.save();
           const wingUp = Math.sin(obs.phase) > 0;
-          ctx.fillStyle = obs.type === 'flyer_low' ? '#e74c3c' : '#2c3e50';
-          ctx.fillRect(obs.x + 8, obs.y + 6, 16, 6);
+          ctx.fillStyle = '#00f2fe';
+          ctx.shadowColor = '#00f2fe';
+          ctx.shadowBlur = 10;
+          ctx.fillRect(obs.x + 10, obs.y + 6, 18, 6);
           ctx.fillRect(obs.x + 2, obs.y + 4, 8, 4);
           if (wingUp) {
-            ctx.fillRect(obs.x + 10, obs.y - 6, 10, 12);
+            ctx.fillRect(obs.x + 12, obs.y - 8, 12, 14);
           } else {
-            ctx.fillRect(obs.x + 10, obs.y + 8, 10, 12);
+            ctx.fillRect(obs.x + 12, obs.y + 8, 12, 14);
           }
           ctx.restore();
-        } else if (obs.type === 'barrier_double') {
-          ctx.fillStyle = '#eb4d4b';
+        } else if (obs.type === 'neon_barrier') {
+          // Cyber Barrier
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 8, 68, 0.85)';
+          ctx.strokeStyle = '#00f2fe';
+          ctx.lineWidth = 2;
+          ctx.shadowColor = '#ff0844';
+          ctx.shadowBlur = 14;
           ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+          ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(obs.x + 6, obs.y, 8, obs.h);
-          ctx.fillRect(obs.x + 22, obs.y, 8, obs.h);
-          ctx.fillRect(obs.x + 36, obs.y, 6, obs.h);
+          ctx.fillRect(obs.x + 8, obs.y + 6, 8, obs.h - 12);
+          ctx.fillRect(obs.x + 24, obs.y + 6, 8, obs.h - 12);
+          ctx.fillRect(obs.x + 40, obs.y + 6, 6, obs.h - 12);
+          ctx.restore();
         }
       });
 
-      // Particles
+      // Draw Particles
       particles.forEach(p => {
         if (p.type === 'ring') {
           ctx.save();
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.strokeStyle = p.color;
-          ctx.lineWidth = 2 * p.life;
+          ctx.lineWidth = 3 * p.life;
           ctx.stroke();
           ctx.restore();
         } else {
@@ -1086,44 +1183,83 @@
         }
       });
 
-      // Rolling Player
+      // Draw Player
       player.draw();
 
-      // UI Overlays
+      // UI Overlays (Glass Card Popups)
       if (state === 'START') {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 9, 19, 0.82)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+        // Glass Card Box
+        const boxW = 540, boxH = 220;
+        const boxX = (canvas.width - boxW) / 2, boxY = (canvas.height - boxH) / 2;
+        ctx.fillStyle = 'rgba(18, 22, 38, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 242, 254, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#00f2fe';
+        ctx.shadowBlur = 20;
+        roundRect(ctx, boxX, boxY, boxW, boxH, 18, true, true);
+
         ctx.fillStyle = '#ffffff';
-        ctx.font = '16px "Press Start 2P", monospace';
+        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('PAKIJANGAN RUNNER', canvas.width / 2, 105);
+        ctx.fillText('PAKIJANGAN RUNNER', canvas.width / 2, boxY + 50);
 
-        ctx.font = '10px "Press Start 2P", monospace';
-        ctx.fillStyle = '#ffdd59';
-        ctx.fillText('TAP TOMBOL / SCREEN UNTUK MULAI', canvas.width / 2, 150);
+        ctx.font = '700 13px "Space Grotesk", sans-serif';
+        ctx.fillStyle = '#00f2fe';
+        ctx.fillText('TAP TOMBOL ATAU SCREEN UNTUK MULAI', canvas.width / 2, boxY + 95);
 
-        ctx.font = '12px "Outfit", sans-serif';
-        ctx.fillStyle = '#cbd5e1';
-        ctx.fillText('Tombol Lompat (2x Tap = Double Jump) & Merunduk (Duck)', canvas.width / 2, 195);
-        ctx.fillText('Ambil 🪙 Koin & 🛡️ Perisai Pelindung!', canvas.width / 2, 220);
+        ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        ctx.fillText('🚀 Double Jump (Tap 2x Lompat) &bull; 🛡️ Tahan Duck untuk Laser Rendah', canvas.width / 2, boxY + 140);
+        ctx.fillText('🪙 Kumpulkan Koin & Dapatkan Shield Pelindung!', canvas.width / 2, boxY + 168);
+        ctx.restore();
       } else if (state === 'GAMEOVER') {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 9, 19, 0.85)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.fillStyle = '#ff4757';
-        ctx.font = '20px "Press Start 2P", monospace';
+        const boxW = 460, boxH = 210;
+        const boxX = (canvas.width - boxW) / 2, boxY = (canvas.height - boxH) / 2;
+        ctx.fillStyle = 'rgba(24, 18, 30, 0.95)';
+        ctx.strokeStyle = 'rgba(255, 8, 68, 0.5)';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#ff0844';
+        ctx.shadowBlur = 25;
+        roundRect(ctx, boxX, boxY, boxW, boxH, 18, true, true);
+
+        ctx.fillStyle = '#ff0844';
+        ctx.font = '900 28px "Space Grotesk", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('GAME OVER', canvas.width / 2, 110);
+        ctx.fillText('GAME OVER', canvas.width / 2, boxY + 54);
 
-        ctx.font = '11px "Press Start 2P", monospace';
-        ctx.fillStyle = '#ffdd59';
-        ctx.fillText(`SKOR: ${score}   KOIN: ${coins}`, canvas.width / 2, 155);
+        ctx.fillStyle = '#ffd32a';
+        ctx.font = '700 16px "Space Grotesk", sans-serif';
+        ctx.fillText(`SKOR: ${score}   •   KOIN: ${coins}`, canvas.width / 2, boxY + 105);
 
-        ctx.font = '9.5px "Press Start 2P", monospace';
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText('TAP UNTUK MAIN LAGI', canvas.width / 2, 205);
+        ctx.fillStyle = '#00f2fe';
+        ctx.font = '700 13px "Space Grotesk", sans-serif';
+        ctx.fillText('TAP UNTUK MAIN LAGI', canvas.width / 2, boxY + 155);
+        ctx.restore();
       }
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
     }
 
     function gameLoop() {
@@ -1132,7 +1268,7 @@
       requestAnimationFrame(gameLoop);
     }
 
-    // Input Handling for Settled Mobile UX
+    // Input Handling
     function triggerJump() {
       initAudio();
       if (state === 'START' || state === 'GAMEOVER') {
@@ -1148,7 +1284,6 @@
       }
     }
 
-    // Jump button (Touch & Pointer)
     btnJump.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       btnJump.classList.add('active');
@@ -1157,7 +1292,6 @@
     btnJump.addEventListener('pointerup', () => btnJump.classList.remove('active'));
     btnJump.addEventListener('pointercancel', () => btnJump.classList.remove('active'));
 
-    // Duck button
     btnDuck.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       btnDuck.classList.add('active');
@@ -1172,13 +1306,11 @@
       setDuck(false);
     });
 
-    // Tap canvas also jumps/starts
-    canvasContainer.addEventListener('pointerdown', (e) => {
+    arenaContainer.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       triggerJump();
     });
 
-    // Keyboard support
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space' || e.code === 'ArrowUp') {
         e.preventDefault();
@@ -1195,7 +1327,6 @@
       }
     });
 
-    // Start
     initBackground();
     requestAnimationFrame(gameLoop);
   </script>
