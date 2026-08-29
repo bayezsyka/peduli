@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Pakijangan Runner - No Internet Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: #f7f7f7;
+      color: #333;
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-info {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .title-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #111;
+      padding: 2px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .title-box h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      color: #222;
+      letter-spacing: 0.5px;
+    }
+
+    .title-box p {
+      font-size: 12px;
+      color: #666;
+      font-weight: 600;
+    }
+
+    .scoreboard {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      display: flex;
+      gap: 20px;
+      color: #555;
+      background: #eee;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+    }
+
+    .scoreboard span {
+      font-weight: bold;
+      color: #111;
+    }
+
+    #gameCanvas {
+      background: #ffffff;
+      border: 3px solid #222;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 860px;
+      height: 300px;
+      display: block;
+      cursor: pointer;
+    }
+
+    .instructions {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 10px;
+      font-size: 13px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .keys {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .key-badge {
+      background: #222;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .footer {
+      font-size: 12px;
+      color: #888;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #444;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Mobile Controls Overlay */
+    .mobile-controls {
+      display: none;
+      width: 100%;
+      gap: 12px;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 768px) {
+      #gameCanvas {
+        height: 220px;
+      }
+      .scoreboard {
+        font-size: 10px;
+        padding: 6px 10px;
+        gap: 10px;
+      }
+      .title-box h1 {
+        font-size: 11px;
+      }
+      .mobile-controls {
+        display: flex;
+      }
+      .btn-action {
+        flex: 1;
+        padding: 14px;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 12px;
+        background: #222;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        active: background: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-info">
+      <div class="title-box">
+        <img src="logo.png" alt="Logo" class="mini-badge" />
+        <div>
+          <h1>PAKIJANGAN RUNNER</h1>
+          <p>Pakijangan Kidul Gill 2024</p>
+        </div>
+      </div>
+      <div class="scoreboard">
+        <div>HI: <span id="hiScore">00000</span></div>
+        <div>SCORE: <span id="currentScore">00000</span></div>
+      </div>
+    </div>
+
+    <canvas id="gameCanvas" width="860" height="300"></canvas>
+
+    <div class="instructions">
+      <div class="keys">
+        <span>Kontrol:</span>
+        <span class="key-badge">SPASI</span> / <span class="key-badge">▲</span> Lompat
+        <span class="key-badge" style="margin-left: 6px;">▼</span> Merunduk
+      </div>
+      <div>Tap canvas untuk lompat di HP</div>
+    </div>
+
+    <div class="mobile-controls">
+      <button class="btn-action" id="mobileJumpBtn">🚀 LOMPAT</button>
+      <button class="btn-action" id="mobileDuckBtn">🛡️ DUCK</button>
+    </div>
+
+    <div class="footer">
+      Powered by <strong>Farovel</strong> &bull; <a href="https://peduli.sangkolo.my.id">peduli.sangkolo.my.id</a>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreElem = document.getElementById('currentScore');
+    const hiScoreElem = document.getElementById('hiScore');
+
+    // Audio SFX synthesis using Web Audio API
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playJumpSound() {
+      if (!audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.13);
+      } catch (e) {}
+    }
+
+    function playScoreSound() {
+      if (!audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.2);
+      } catch (e) {}
+    }
+
+    function playHitSound() {
+      if (!audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+        osc.frequency.linearRampToValueAtTime(40, audioCtx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    // Logo image loading
+    const logoImg = new Image();
+    logoImg.src = 'logo.png';
+
+    // Game state
+    let state = 'START'; // START, RUNNING, GAMEOVER
+    let score = 0;
+    let hiScore = localStorage.getItem('pakijangan_hi') || 0;
+    hiScoreElem.innerText = String(Math.floor(hiScore)).padStart(5, '0');
+
+    let baseSpeed = 6;
+    let currentSpeed = baseSpeed;
+    let distance = 0;
+    let lastScoreMilestone = 0;
+
+    const groundY = 240;
+
+    // Player (Rolling Logo)
+    const player = {
+      x: 60,
+      y: groundY - 48,
+      radius: 24,
+      vy: 0,
+      gravity: 0.72,
+      jumpPower: -13.5,
+      isGrounded: true,
+      rotation: 0,
+      isDucking: false,
+      reset() {
+        this.x = 60;
+        this.radius = 24;
+        this.y = groundY - this.radius * 2;
+        this.vy = 0;
+        this.isGrounded = true;
+        this.rotation = 0;
+        this.isDucking = false;
+      },
+      jump() {
+        if (this.isGrounded) {
+          this.vy = this.jumpPower;
+          this.isGrounded = false;
+          playJumpSound();
+        }
+      },
+      update() {
+        // Roll rotation based on ground speed
+        this.rotation += (currentSpeed / this.radius);
+
+        if (this.isDucking && this.isGrounded) {
+          this.radius = 16;
+        } else {
+          this.radius = 24;
+        }
+
+        this.vy += this.gravity;
+        this.y += this.vy;
+
+        const normalY = groundY - this.radius * 2;
+        if (this.y >= normalY) {
+          this.y = normalY;
+          this.vy = 0;
+          this.isGrounded = true;
+        }
+      },
+      draw() {
+        ctx.save();
+        const cx = this.x + this.radius;
+        const cy = this.y + this.radius;
+        ctx.translate(cx, cy);
+        ctx.rotate(this.rotation);
+
+        if (logoImg.complete && logoImg.naturalWidth > 0) {
+          ctx.drawImage(logoImg, -this.radius, -this.radius, this.radius * 2, this.radius * 2);
+        } else {
+          // Fallback circle if image still loading
+          ctx.fillStyle = '#111';
+          ctx.beginPath();
+          ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(-this.radius + 4, -2, this.radius * 2 - 8, 4);
+        }
+        ctx.restore();
+
+        // Little rolling dust particles
+        if (this.isGrounded && Math.random() < 0.3) {
+          dusts.push({
+            x: this.x,
+            y: groundY - 2,
+            r: Math.random() * 3 + 1,
+            life: 1
+          });
+        }
+      }
+    };
+
+    // Obstacles & Environment
+    let obstacles = [];
+    let clouds = [];
+    let groundTiles = [];
+    let dusts = [];
+    let nextObstacleTimer = 0;
+
+    function initEnvironment() {
+      clouds = [];
+      for (let i = 0; i < 4; i++) {
+        clouds.push({
+          x: Math.random() * canvas.width,
+          y: 30 + Math.random() * 80,
+          speed: 0.5 + Math.random() * 0.8,
+          scale: 0.8 + Math.random() * 0.5
+        });
+      }
+
+      groundTiles = [];
+      for (let i = 0; i < canvas.width + 40; i += 20) {
+        groundTiles.push({
+          x: i,
+          dots: [
+            { dx: Math.random() * 15, dy: Math.random() * 20 },
+            { dx: Math.random() * 15, dy: Math.random() * 20 }
+          ]
+        });
+      }
+    }
+
+    function spawnObstacle() {
+      // Types: 
+      // 1. Single Cactus / Cone
+      // 2. Double Cactus
+      // 3. Triple Cactus
+      // 4. Low flying bird / drone (requires ducking or precise jump)
+      // 5. High flying bird
+      const r = Math.random();
+      if (score > 300 && r < 0.28) {
+        // Flying obstacle (Bat / Drone / Bird)
+        const isHigh = Math.random() < 0.5;
+        obstacles.push({
+          type: 'flyer',
+          x: canvas.width + 20,
+          y: isHigh ? groundY - 70 : groundY - 35,
+          w: 32,
+          h: 22,
+          wingPhase: 0
+        });
+      } else {
+        // Ground obstacle
+        const count = score > 600 ? Math.floor(Math.random() * 3) + 1 : (score > 200 ? (Math.random() < 0.5 ? 1 : 2) : 1);
+        const w = count * 15 + (count - 1) * 4;
+        const h = 34 + Math.random() * 10;
+        obstacles.push({
+          type: 'ground',
+          x: canvas.width + 20,
+          y: groundY - h,
+          w: w,
+          h: h,
+          count: count
+        });
+      }
+    }
+
+    function checkCollision(p, obs) {
+      // Bounding box with slightly lenient padding
+      const px = p.x + 3;
+      const py = p.y + 3;
+      const pw = p.radius * 2 - 6;
+      const ph = p.radius * 2 - 6;
+
+      const ox = obs.x + 2;
+      const oy = obs.y + 2;
+      const ow = obs.w - 4;
+      const oh = obs.h - 4;
+
+      return (
+        px < ox + ow &&
+        px + pw > ox &&
+        py < oy + oh &&
+        py + ph > oy
+      );
+    }
+
+    function restartGame() {
+      initAudio();
+      state = 'RUNNING';
+      score = 0;
+      distance = 0;
+      currentSpeed = baseSpeed;
+      lastScoreMilestone = 0;
+      obstacles = [];
+      dusts = [];
+      player.reset();
+      nextObstacleTimer = 60 + Math.random() * 40;
+    }
+
+    function update() {
+      if (state !== 'RUNNING') return;
+
+      distance += currentSpeed;
+      score = Math.floor(distance / 8);
+      scoreElem.innerText = String(score).padStart(5, '0');
+
+      // Milestone score sound every 100 points
+      if (score > 0 && Math.floor(score / 100) > lastScoreMilestone) {
+        lastScoreMilestone = Math.floor(score / 100);
+        playScoreSound();
+      }
+
+      // Speed increases slightly over time
+      currentSpeed = baseSpeed + Math.min(score * 0.005, 8);
+
+      player.update();
+
+      // Cloud motion
+      clouds.forEach(c => {
+        c.x -= c.speed;
+        if (c.x < -100) {
+          c.x = canvas.width + 50;
+          c.y = 30 + Math.random() * 80;
+        }
+      });
+
+      // Ground animation
+      groundTiles.forEach(g => {
+        g.x -= currentSpeed;
+        if (g.x < -20) {
+          g.x += canvas.width + 40;
+        }
+      });
+
+      // Dusts
+      for (let i = dusts.length - 1; i >= 0; i--) {
+        dusts[i].x -= currentSpeed * 0.8;
+        dusts[i].life -= 0.05;
+        if (dusts[i].life <= 0) {
+          dusts.splice(i, 1);
+        }
+      }
+
+      // Spawn obstacles
+      nextObstacleTimer--;
+      if (nextObstacleTimer <= 0) {
+        spawnObstacle();
+        const minGap = Math.max(50, 110 - currentSpeed * 4);
+        nextObstacleTimer = minGap + Math.random() * 50;
+      }
+
+      // Update obstacles
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const obs = obstacles[i];
+        obs.x -= currentSpeed;
+
+        if (obs.type === 'flyer') {
+          obs.wingPhase += 0.25;
+        }
+
+        // Collision
+        if (checkCollision(player, obs)) {
+          playHitSound();
+          state = 'GAMEOVER';
+          if (score > hiScore) {
+            hiScore = score;
+            localStorage.setItem('pakijangan_hi', hiScore);
+            hiScoreElem.innerText = String(hiScore).padStart(5, '0');
+          }
+          break;
+        }
+
+        // Remove offscreen
+        if (obs.x + obs.w < -20) {
+          obstacles.splice(i, 1);
+        }
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Sky background elements (clouds)
+      ctx.fillStyle = '#e8e8e8';
+      clouds.forEach(c => {
+        ctx.beginPath();
+        const x = c.x;
+        const y = c.y;
+        const s = c.scale;
+        ctx.arc(x, y, 14 * s, 0, Math.PI * 2);
+        ctx.arc(x + 12 * s, y - 6 * s, 16 * s, 0, Math.PI * 2);
+        ctx.arc(x + 26 * s, y, 12 * s, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Horizon line
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(canvas.width, groundY);
+      ctx.stroke();
+
+      // Ground texture / dots
+      ctx.fillStyle = '#888';
+      groundTiles.forEach(g => {
+        g.dots.forEach(d => {
+          ctx.fillRect(g.x + d.dx, groundY + d.dy, 2, 2);
+        });
+      });
+
+      // Dusts
+      dusts.forEach(d => {
+        ctx.fillStyle = `rgba(100, 100, 100, ${d.life})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Draw obstacles
+      obstacles.forEach(obs => {
+        if (obs.type === 'ground') {
+          // Pixelated cactus / barriers
+          ctx.fillStyle = '#222';
+          for (let k = 0; k < obs.count; k++) {
+            const ox = obs.x + k * 18;
+            const ow = 14;
+            const oh = obs.h;
+            const oy = groundY - oh;
+
+            // Main trunk
+            ctx.fillRect(ox + 4, oy, 6, oh);
+            // Top round cap
+            ctx.fillRect(ox + 5, oy - 2, 4, 2);
+            // Left arm
+            ctx.fillRect(ox, oy + 10, 4, 10);
+            ctx.fillRect(ox, oy + 8, 4, 3);
+            ctx.fillRect(ox + 2, oy + 17, 3, 3);
+            // Right arm
+            ctx.fillRect(ox + 10, oy + 14, 4, 10);
+            ctx.fillRect(ox + 10, oy + 12, 4, 3);
+            ctx.fillRect(ox + 9, oy + 21, 3, 3);
+          }
+        } else if (obs.type === 'flyer') {
+          // Flying Pterodactyl / Bat-style shape
+          ctx.fillStyle = '#111';
+          const wingUp = Math.sin(obs.wingPhase) > 0;
+          const fx = obs.x;
+          const fy = obs.y;
+
+          // Body
+          ctx.fillRect(fx + 8, fy + 8, 16, 6);
+          // Beak/Head
+          ctx.fillRect(fx + 2, fy + 6, 8, 4);
+          ctx.fillRect(fx, fy + 7, 3, 2);
+          // Wing
+          if (wingUp) {
+            ctx.fillRect(fx + 10, fy - 4, 10, 12);
+            ctx.fillRect(fx + 12, fy - 8, 6, 4);
+          } else {
+            ctx.fillRect(fx + 10, fy + 8, 10, 12);
+            ctx.fillRect(fx + 12, fy + 16, 6, 4);
+          }
+        }
+      });
+
+      // Draw Player
+      player.draw();
+
+      // Overlays for Game States
+      if (state === 'START') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#111';
+        ctx.font = '16px "Press Start 2P", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('PAKIJANGAN NO INTERNET GAME', canvas.width / 2, 110);
+
+        ctx.font = '12px "Press Start 2P", monospace';
+        ctx.fillStyle = '#555';
+        ctx.fillText('TEKAN SPASI / KLIK UNTUK MULAI', canvas.width / 2, 160);
+
+        ctx.font = '11px "Outfit", sans-serif';
+        ctx.fillStyle = '#777';
+        ctx.fillText('Gelindingkan logo Pakijangan, lompati rintangan kaktus & burung!', canvas.width / 2, 200);
+      } else if (state === 'GAMEOVER') {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '22px "Press Start 2P", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('GAME OVER', canvas.width / 2, 110);
+
+        ctx.font = '12px "Press Start 2P", monospace';
+        ctx.fillStyle = '#ffdd59';
+        ctx.fillText(`SKOR AKHIR: ${score}`, canvas.width / 2, 150);
+
+        ctx.font = '11px "Press Start 2P", monospace';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('TEKAN SPASI ATAU KLIK UNTUK MAIN LAGI', canvas.width / 2, 195);
+      }
+    }
+
+    function gameLoop() {
+      update();
+      draw();
+      requestAnimationFrame(gameLoop);
+    }
+
+    // Input handlers
+    function handleAction() {
+      initAudio();
+      if (state === 'START' || state === 'GAMEOVER') {
+        restartGame();
+      } else if (state === 'RUNNING') {
+        player.jump();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'ArrowUp') {
+        e.preventDefault();
+        handleAction();
+      } else if (e.code === 'ArrowDown') {
+        e.preventDefault();
+        if (state === 'RUNNING') {
+          player.isDucking = true;
+        }
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowDown') {
+        player.isDucking = false;
+      }
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleAction();
+    });
+
+    document.getElementById('mobileJumpBtn').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleAction();
+    });
+
+    const duckBtn = document.getElementById('mobileDuckBtn');
+    duckBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (state === 'RUNNING') player.isDucking = true;
+    });
+    duckBtn.addEventListener('pointerup', (e) => {
+      e.preventDefault();
+      player.isDucking = false;
+    });
+    duckBtn.addEventListener('pointercancel', (e) => {
+      e.preventDefault();
+      player.isDucking = false;
+    });
+
+    // Start
+    initEnvironment();
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
