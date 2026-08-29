@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Pakijangan Runner - No Internet Game</title>
+  <title>Pakijangan Runner - Rolling Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
@@ -17,8 +17,8 @@
     }
 
     body {
-      background-color: #f7f7f7;
-      color: #333;
+      background-color: #0f111a;
+      color: #eee;
       font-family: 'Outfit', sans-serif;
       min-height: 100vh;
       display: flex;
@@ -27,16 +27,17 @@
       justify-content: center;
       overflow: hidden;
       touch-action: manipulation;
+      transition: background-color 0.8s ease;
     }
 
     .container {
       width: 100%;
       max-width: 900px;
-      padding: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .header-info {
@@ -44,7 +45,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 10px;
+      padding: 0 6px;
     }
 
     .title-box {
@@ -54,63 +55,115 @@
     }
 
     .mini-badge {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #111;
       padding: 2px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      border: 1px solid #444;
     }
 
     .title-box h1 {
       font-family: 'Press Start 2P', monospace;
-      font-size: 14px;
-      color: #222;
+      font-size: 13px;
+      color: #fff;
       letter-spacing: 0.5px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     }
 
     .title-box p {
-      font-size: 12px;
-      color: #666;
+      font-size: 11px;
+      color: #8da2b5;
       font-weight: 600;
     }
 
-    .scoreboard {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 13px;
+    .stats-row {
       display: flex;
-      gap: 20px;
-      color: #555;
-      background: #eee;
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 2px solid #ddd;
+      gap: 10px;
+      align-items: center;
     }
 
-    .scoreboard span {
+    .stat-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: #f1f2f6;
+      background: #1e2433;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #323b4e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-badge span {
+      color: #ffdd59;
       font-weight: bold;
-      color: #111;
+    }
+
+    .stat-badge.coins span {
+      color: #ffd32a;
+    }
+
+    #gameWrapper {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
     }
 
     #gameCanvas {
       background: #ffffff;
-      border: 3px solid #222;
+      border: 3px solid #2f3542;
       border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.4);
       width: 100%;
-      max-width: 860px;
-      height: 300px;
+      height: 320px;
       display: block;
       cursor: pointer;
+    }
+
+    .powerup-indicators {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      display: flex;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: #fff;
+      display: none;
+      animation: pulse 0.8s infinite alternate;
+    }
+
+    .hud-tag.shield {
+      background: rgba(9, 132, 227, 0.85);
+      border: 1px solid #74b9ff;
+    }
+
+    .hud-tag.boost {
+      background: rgba(232, 65, 24, 0.85);
+      border: 1px solid #ff7675;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.8; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1.02); }
     }
 
     .instructions {
       display: flex;
       justify-content: space-between;
       width: 100%;
-      padding: 0 10px;
-      font-size: 13px;
-      color: #666;
+      padding: 0 6px;
+      font-size: 12px;
+      color: #a4b0be;
       font-weight: 500;
     }
 
@@ -118,64 +171,72 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .key-badge {
-      background: #222;
-      color: #fff;
+      background: #2f3542;
+      color: #f1f2f6;
       padding: 3px 8px;
       border-radius: 4px;
       font-family: monospace;
       font-size: 11px;
       font-weight: bold;
+      border: 1px solid #485460;
     }
 
-    .footer {
-      font-size: 12px;
-      color: #888;
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    .footer a {
-      color: #444;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    /* Mobile Controls Overlay */
     .mobile-controls {
       display: none;
       width: 100%;
       gap: 12px;
-      margin-top: 5px;
+      margin-top: 4px;
+    }
+
+    .btn-action {
+      flex: 1;
+      padding: 14px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      background: #2f3542;
+      color: #fff;
+      border: 1px solid #57606f;
+      border-radius: 8px;
+      touch-action: manipulation;
+    }
+
+    .btn-action:active {
+      background: #57606f;
+    }
+
+    .footer {
+      font-size: 11px;
+      color: #747d8c;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #70a1ff;
+      text-decoration: none;
+      font-weight: 600;
     }
 
     @media (max-width: 768px) {
       #gameCanvas {
-        height: 220px;
+        height: 240px;
       }
-      .scoreboard {
-        font-size: 10px;
-        padding: 6px 10px;
-        gap: 10px;
+      .stat-badge {
+        font-size: 9px;
+        padding: 6px 8px;
       }
       .title-box h1 {
-        font-size: 11px;
+        font-size: 10px;
+      }
+      .instructions {
+        display: none;
       }
       .mobile-controls {
         display: flex;
-      }
-      .btn-action {
-        flex: 1;
-        padding: 14px;
-        font-family: 'Press Start 2P', monospace;
-        font-size: 12px;
-        background: #222;
-        color: #fff;
-        border: none;
-        border-radius: 8px;
-        active: background: #444;
       }
     }
   </style>
@@ -187,33 +248,41 @@
         <img src="logo.png" alt="Logo" class="mini-badge" />
         <div>
           <h1>PAKIJANGAN RUNNER</h1>
-          <p>Pakijangan Kidul Gill 2024</p>
+          <p>Rolling Badge Edition &bull; 2024</p>
         </div>
       </div>
-      <div class="scoreboard">
-        <div>HI: <span id="hiScore">00000</span></div>
-        <div>SCORE: <span id="currentScore">00000</span></div>
+      <div class="stats-row">
+        <div class="stat-badge coins">🪙 <span id="coinCount">0</span></div>
+        <div class="stat-badge">HI <span id="hiScore">00000</span></div>
+        <div class="stat-badge">SCORE <span id="currentScore">00000</span></div>
       </div>
     </div>
 
-    <canvas id="gameCanvas" width="860" height="300"></canvas>
+    <div id="gameWrapper">
+      <canvas id="gameCanvas" width="860" height="320"></canvas>
+      <div class="powerup-indicators">
+        <div id="shieldHud" class="hud-tag shield">🛡️ SHIELD AKTIF</div>
+        <div id="boostHud" class="hud-tag boost">🔥 BOOST NITRO</div>
+      </div>
+    </div>
 
     <div class="instructions">
       <div class="keys">
         <span>Kontrol:</span>
-        <span class="key-badge">SPASI</span> / <span class="key-badge">▲</span> Lompat
-        <span class="key-badge" style="margin-left: 6px;">▼</span> Merunduk
+        <span class="key-badge">SPASI</span> / <span class="key-badge">▲</span> Lompat (Bisa Double Jump!)
+        <span class="key-badge">▼</span> Merunduk (Duck)
+        <span class="key-badge">P</span> Pause
       </div>
-      <div>Tap canvas untuk lompat di HP</div>
+      <div>Ambil 🪙 Koin & 🛡️ Perisai!</div>
     </div>
 
     <div class="mobile-controls">
       <button class="btn-action" id="mobileJumpBtn">🚀 LOMPAT</button>
-      <button class="btn-action" id="mobileDuckBtn">🛡️ DUCK</button>
+      <button class="btn-action" id="mobileDuckBtn">🛡️ MERUNDUK</button>
     </div>
 
     <div class="footer">
-      Powered by <strong>Farovel</strong> &bull; <a href="https://peduli.sangkolo.my.id">peduli.sangkolo.my.id</a>
+      Dibuat untuk <strong>Pakijangan Kidul Gill 2024</strong> &bull; <a href="https://peduli.sangkolo.my.id">peduli.sangkolo.my.id</a>
     </div>
   </div>
 
@@ -222,243 +291,353 @@
     const ctx = canvas.getContext('2d');
     const scoreElem = document.getElementById('currentScore');
     const hiScoreElem = document.getElementById('hiScore');
+    const coinElem = document.getElementById('coinCount');
+    const shieldHud = document.getElementById('shieldHud');
+    const boostHud = document.getElementById('boostHud');
 
-    // Audio SFX synthesis using Web Audio API
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    // Audio SFX Synthesis (Web Audio API)
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
     function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new AudioContext();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    function playJumpSound() {
+    function playTone(freq, type = 'square', duration = 0.1, gainVal = 0.15, slideTo = null) {
       if (!audioCtx) return;
       try {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+        }
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(160, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.13);
+        osc.stop(audioCtx.currentTime + duration);
       } catch (e) {}
     }
 
-    function playScoreSound() {
-      if (!audioCtx) return;
-      try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
-        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.2);
-      } catch (e) {}
+    function sfxJump() { playTone(160, 'square', 0.12, 0.15, 480); }
+    function sfxDoubleJump() { playTone(300, 'sine', 0.14, 0.18, 750); }
+    function sfxCoin() { playTone(987.77, 'sine', 0.1, 0.15, 1318.5); }
+    function sfxShield() { playTone(440, 'triangle', 0.25, 0.2, 880); }
+    function sfxHit() { playTone(180, 'sawtooth', 0.28, 0.3, 35); }
+    function sfxMilestone() {
+      playTone(523.25, 'sine', 0.08, 0.15);
+      setTimeout(() => playTone(659.25, 'sine', 0.08, 0.15), 90);
+      setTimeout(() => playTone(783.99, 'sine', 0.14, 0.15), 180);
     }
 
-    function playHitSound() {
-      if (!audioCtx) return;
-      try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(150, audioCtx.currentTime);
-        osc.frequency.linearRampToValueAtTime(40, audioCtx.currentTime + 0.25);
-        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.26);
-      } catch (e) {}
-    }
-
-    // Logo image loading
+    // Logo image
     const logoImg = new Image();
     logoImg.src = 'logo.png';
 
-    // Game state
-    let state = 'START'; // START, RUNNING, GAMEOVER
+    // Game variables
+    let state = 'START'; // START, RUNNING, GAMEOVER, PAUSED
     let score = 0;
+    let coins = 0;
     let hiScore = localStorage.getItem('pakijangan_hi') || 0;
     hiScoreElem.innerText = String(Math.floor(hiScore)).padStart(5, '0');
 
-    let baseSpeed = 6;
+    let baseSpeed = 6.2;
     let currentSpeed = baseSpeed;
     let distance = 0;
-    let lastScoreMilestone = 0;
+    let lastMilestone = 0;
 
-    const groundY = 240;
+    const groundY = 250;
 
-    // Player (Rolling Logo)
+    // Day/Night Theme Cycle
+    let dayCycle = 0; // 0 to 1 (0 = full day, 0.5 = sunset, 1 = full night)
+    let dayCycleDirection = 1;
+
+    // Rolling Player
     const player = {
-      x: 60,
-      y: groundY - 48,
-      radius: 24,
+      x: 70,
+      y: groundY - 50,
+      radius: 25,
       vy: 0,
-      gravity: 0.72,
+      gravity: 0.75,
       jumpPower: -13.5,
+      jumpCount: 0,
+      maxJumps: 2, // Double jump feature!
       isGrounded: true,
       rotation: 0,
       isDucking: false,
+      hasShield: false,
+      boostTimer: 0,
+      invulnerableTimer: 0,
+
       reset() {
-        this.x = 60;
-        this.radius = 24;
+        this.x = 70;
+        this.radius = 25;
         this.y = groundY - this.radius * 2;
         this.vy = 0;
+        this.jumpCount = 0;
         this.isGrounded = true;
         this.rotation = 0;
         this.isDucking = false;
+        this.hasShield = false;
+        this.boostTimer = 0;
+        this.invulnerableTimer = 0;
       },
+
       jump() {
-        if (this.isGrounded) {
-          this.vy = this.jumpPower;
+        if (this.jumpCount < this.maxJumps) {
+          this.jumpCount++;
+          this.vy = this.jumpCount === 1 ? this.jumpPower : this.jumpPower * 0.88;
           this.isGrounded = false;
-          playJumpSound();
+          if (this.jumpCount === 1) sfxJump();
+          else sfxDoubleJump();
+
+          // Spawn jump ring particle
+          particles.push({
+            type: 'ring',
+            x: this.x + this.radius,
+            y: this.y + this.radius * 2,
+            radius: 4,
+            maxRadius: 28,
+            color: this.jumpCount === 1 ? 'rgba(200,200,200,0.6)' : 'rgba(255,215,0,0.8)',
+            life: 1
+          });
         }
       },
+
       update() {
-        // Roll rotation based on ground speed
-        this.rotation += (currentSpeed / this.radius);
+        // Boost timer
+        if (this.boostTimer > 0) this.boostTimer--;
+        if (this.invulnerableTimer > 0) this.invulnerableTimer--;
+
+        // Effective speed for rotation
+        const activeSpeed = this.boostTimer > 0 ? currentSpeed * 1.5 : currentSpeed;
+        this.rotation += (activeSpeed / this.radius);
 
         if (this.isDucking && this.isGrounded) {
           this.radius = 16;
         } else {
-          this.radius = 24;
+          this.radius = 25;
         }
 
         this.vy += this.gravity;
         this.y += this.vy;
 
-        const normalY = groundY - this.radius * 2;
-        if (this.y >= normalY) {
-          this.y = normalY;
+        const targetY = groundY - this.radius * 2;
+        if (this.y >= targetY) {
+          this.y = targetY;
           this.vy = 0;
           this.isGrounded = true;
+          this.jumpCount = 0;
+        }
+
+        // Particle sparks when boost active or rolling
+        if (this.isGrounded && Math.random() < (this.boostTimer > 0 ? 0.9 : 0.25)) {
+          particles.push({
+            type: 'dust',
+            x: this.x,
+            y: groundY - 2,
+            vx: (Math.random() - 0.5) * 2 - currentSpeed * 0.4,
+            vy: -Math.random() * 2.5,
+            size: Math.random() * 3 + 2,
+            color: this.boostTimer > 0 ? '#ff7675' : '#888',
+            life: 1
+          });
         }
       },
+
       draw() {
-        ctx.save();
         const cx = this.x + this.radius;
         const cy = this.y + this.radius;
+
+        // Draw Shield bubble
+        if (this.hasShield) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, this.radius + 8, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(0, 168, 255, ${0.6 + Math.sin(Date.now() * 0.008) * 0.3})`;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(0, 168, 255, 0.15)';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Draw Nitro flame trail
+        if (this.boostTimer > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx - this.radius * 1.2, cy, 14, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(235, 77, 75, 0.6)';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Rolling logo
+        ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(this.rotation);
+
+        if (this.invulnerableTimer > 0 && Math.floor(Date.now() / 60) % 2 === 0) {
+          ctx.globalAlpha = 0.5;
+        }
 
         if (logoImg.complete && logoImg.naturalWidth > 0) {
           ctx.drawImage(logoImg, -this.radius, -this.radius, this.radius * 2, this.radius * 2);
         } else {
-          // Fallback circle if image still loading
           ctx.fillStyle = '#111';
           ctx.beginPath();
           ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(-this.radius + 4, -2, this.radius * 2 - 8, 4);
         }
         ctx.restore();
-
-        // Little rolling dust particles
-        if (this.isGrounded && Math.random() < 0.3) {
-          dusts.push({
-            x: this.x,
-            y: groundY - 2,
-            r: Math.random() * 3 + 1,
-            life: 1
-          });
-        }
       }
     };
 
-    // Obstacles & Environment
+    // Game Elements Lists
     let obstacles = [];
+    let items = []; // Coins & powerups
+    let particles = [];
     let clouds = [];
-    let groundTiles = [];
-    let dusts = [];
+    let stars = [];
+    let mountains = [];
     let nextObstacleTimer = 0;
+    let nextItemTimer = 0;
 
-    function initEnvironment() {
+    function initBackground() {
       clouds = [];
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         clouds.push({
           x: Math.random() * canvas.width,
-          y: 30 + Math.random() * 80,
-          speed: 0.5 + Math.random() * 0.8,
-          scale: 0.8 + Math.random() * 0.5
+          y: 25 + Math.random() * 90,
+          speed: 0.4 + Math.random() * 0.6,
+          scale: 0.7 + Math.random() * 0.6
         });
       }
 
-      groundTiles = [];
-      for (let i = 0; i < canvas.width + 40; i += 20) {
-        groundTiles.push({
-          x: i,
-          dots: [
-            { dx: Math.random() * 15, dy: Math.random() * 20 },
-            { dx: Math.random() * 15, dy: Math.random() * 20 }
-          ]
+      stars = [];
+      for (let i = 0; i < 35; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * (groundY - 60),
+          size: Math.random() * 2 + 1,
+          alpha: Math.random()
+        });
+      }
+
+      mountains = [];
+      for (let x = 0; x < canvas.width + 200; x += 140) {
+        mountains.push({
+          x: x,
+          w: 160 + Math.random() * 80,
+          h: 40 + Math.random() * 50
         });
       }
     }
 
+    // Spawn varied obstacles
     function spawnObstacle() {
-      // Types: 
-      // 1. Single Cactus / Cone
-      // 2. Double Cactus
-      // 3. Triple Cactus
-      // 4. Low flying bird / drone (requires ducking or precise jump)
-      // 5. High flying bird
-      const r = Math.random();
-      if (score > 300 && r < 0.28) {
-        // Flying obstacle (Bat / Drone / Bird)
-        const isHigh = Math.random() < 0.5;
+      const p = Math.random();
+
+      if (score > 250 && p < 0.24) {
+        // 1. Low Flying Drone (MUST DUCK!)
         obstacles.push({
-          type: 'flyer',
-          x: canvas.width + 20,
-          y: isHigh ? groundY - 70 : groundY - 35,
-          w: 32,
-          h: 22,
-          wingPhase: 0
+          type: 'flyer_low',
+          x: canvas.width + 30,
+          y: groundY - 32,
+          w: 30,
+          h: 18,
+          phase: 0,
+          label: 'DUCK!'
+        });
+      } else if (score > 150 && p < 0.42) {
+        // 2. Rolling Spiked Tire / Boulder (Moves faster towards player)
+        obstacles.push({
+          type: 'rolling_hazard',
+          x: canvas.width + 30,
+          y: groundY - 26,
+          radius: 13,
+          w: 26,
+          h: 26,
+          extraSpeed: 1.8,
+          rot: 0
+        });
+      } else if (score > 400 && p < 0.60) {
+        // 3. High/Mid Flying Bird (Can jump over or duck under)
+        obstacles.push({
+          type: 'flyer_mid',
+          x: canvas.width + 30,
+          y: groundY - 68,
+          w: 34,
+          h: 20,
+          phase: 0
+        });
+      } else if (score > 500 && p < 0.75) {
+        // 4. Double Traffic Barrier / Red Spikes Combo
+        obstacles.push({
+          type: 'barrier_double',
+          x: canvas.width + 30,
+          y: groundY - 42,
+          w: 48,
+          h: 42
         });
       } else {
-        // Ground obstacle
-        const count = score > 600 ? Math.floor(Math.random() * 3) + 1 : (score > 200 ? (Math.random() < 0.5 ? 1 : 2) : 1);
-        const w = count * 15 + (count - 1) * 4;
-        const h = 34 + Math.random() * 10;
+        // 5. Classic Cactus / Tree
+        const count = score > 600 ? (Math.random() < 0.4 ? 3 : 2) : (score > 200 ? (Math.random() < 0.5 ? 2 : 1) : 1);
         obstacles.push({
-          type: 'ground',
-          x: canvas.width + 20,
-          y: groundY - h,
-          w: w,
-          h: h,
+          type: 'cactus',
+          x: canvas.width + 30,
+          y: groundY - (34 + Math.random() * 8),
+          w: count * 16 + (count - 1) * 3,
+          h: 36 + Math.random() * 8,
           count: count
         });
       }
     }
 
-    function checkCollision(p, obs) {
-      // Bounding box with slightly lenient padding
-      const px = p.x + 3;
-      const py = p.y + 3;
-      const pw = p.radius * 2 - 6;
-      const ph = p.radius * 2 - 6;
+    // Spawn Pickups (Coins & Shields & Boosts)
+    function spawnItems() {
+      const isPowerup = Math.random() < 0.25;
+      if (isPowerup) {
+        const type = Math.random() < 0.65 ? 'shield' : 'boost';
+        items.push({
+          type: type,
+          x: canvas.width + 20,
+          y: groundY - (50 + Math.random() * 50),
+          w: 22,
+          h: 22,
+          floatPhase: Math.random() * Math.PI
+        });
+      } else {
+        // Coin arc (1 to 3 coins)
+        const coinCount = Math.floor(Math.random() * 3) + 1;
+        const startY = groundY - (40 + Math.random() * 50);
+        for (let i = 0; i < coinCount; i++) {
+          items.push({
+            type: 'coin',
+            x: canvas.width + 20 + i * 28,
+            y: startY - Math.sin((i / 2) * Math.PI) * 25,
+            w: 16,
+            h: 16,
+            rot: 0
+          });
+        }
+      }
+    }
 
-      const ox = obs.x + 2;
-      const oy = obs.y + 2;
-      const ow = obs.w - 4;
-      const oh = obs.h - 4;
+    function checkCollision(p, obs) {
+      const px = p.x + 4;
+      const py = p.y + 4;
+      const pw = p.radius * 2 - 8;
+      const ph = p.radius * 2 - 8;
+
+      const ox = obs.x + 3;
+      const oy = obs.y + 3;
+      const ow = obs.w - 6;
+      const oh = obs.h - 6;
 
       return (
         px < ox + ow &&
@@ -472,218 +651,454 @@
       initAudio();
       state = 'RUNNING';
       score = 0;
+      coins = 0;
       distance = 0;
       currentSpeed = baseSpeed;
-      lastScoreMilestone = 0;
+      lastMilestone = 0;
+      dayCycle = 0;
       obstacles = [];
-      dusts = [];
+      items = [];
+      particles = [];
       player.reset();
-      nextObstacleTimer = 60 + Math.random() * 40;
+      coinElem.innerText = '0';
+      nextObstacleTimer = 60;
+      nextItemTimer = 100;
     }
 
     function update() {
       if (state !== 'RUNNING') return;
 
-      distance += currentSpeed;
+      const activeSpeed = player.boostTimer > 0 ? currentSpeed * 1.5 : currentSpeed;
+      distance += activeSpeed;
       score = Math.floor(distance / 8);
       scoreElem.innerText = String(score).padStart(5, '0');
 
-      // Milestone score sound every 100 points
-      if (score > 0 && Math.floor(score / 100) > lastScoreMilestone) {
-        lastScoreMilestone = Math.floor(score / 100);
-        playScoreSound();
+      // Milestone SFX
+      if (score > 0 && Math.floor(score / 100) > lastMilestone) {
+        lastMilestone = Math.floor(score / 100);
+        sfxMilestone();
       }
 
-      // Speed increases slightly over time
-      currentSpeed = baseSpeed + Math.min(score * 0.005, 8);
+      // Progressive difficulty
+      currentSpeed = baseSpeed + Math.min(score * 0.005, 8.5);
+
+      // Day & Night smooth progression (every 600 score)
+      dayCycle = (Math.sin(distance * 0.0006) + 1) / 2; // 0 (day) to 1 (night)
 
       player.update();
 
-      // Cloud motion
+      // Update HUD elements
+      shieldHud.style.display = player.hasShield ? 'block' : 'none';
+      boostHud.style.display = player.boostTimer > 0 ? 'block' : 'none';
+
+      // Mountains & Clouds scroll
+      mountains.forEach(m => {
+        m.x -= activeSpeed * 0.15;
+        if (m.x + m.w < 0) m.x = canvas.width + Math.random() * 50;
+      });
+
       clouds.forEach(c => {
-        c.x -= c.speed;
+        c.x -= c.speed + activeSpeed * 0.1;
         if (c.x < -100) {
           c.x = canvas.width + 50;
-          c.y = 30 + Math.random() * 80;
+          c.y = 25 + Math.random() * 90;
         }
       });
 
-      // Ground animation
-      groundTiles.forEach(g => {
-        g.x -= currentSpeed;
-        if (g.x < -20) {
-          g.x += canvas.width + 40;
-        }
-      });
-
-      // Dusts
-      for (let i = dusts.length - 1; i >= 0; i--) {
-        dusts[i].x -= currentSpeed * 0.8;
-        dusts[i].life -= 0.05;
-        if (dusts[i].life <= 0) {
-          dusts.splice(i, 1);
-        }
-      }
-
-      // Spawn obstacles
+      // Spawn timers
       nextObstacleTimer--;
       if (nextObstacleTimer <= 0) {
         spawnObstacle();
-        const minGap = Math.max(50, 110 - currentSpeed * 4);
-        nextObstacleTimer = minGap + Math.random() * 50;
+        const minGap = Math.max(45, 105 - currentSpeed * 4);
+        nextObstacleTimer = minGap + Math.random() * 55;
       }
 
-      // Update obstacles
+      nextItemTimer--;
+      if (nextItemTimer <= 0) {
+        spawnItems();
+        nextItemTimer = 90 + Math.random() * 120;
+      }
+
+      // Update & check Items
+      for (let i = items.length - 1; i >= 0; i--) {
+        const item = items[i];
+        item.x -= activeSpeed;
+
+        if (item.type === 'coin') {
+          item.rot += 0.1;
+        } else {
+          item.floatPhase += 0.08;
+        }
+
+        // Collision with player
+        const cx = player.x + player.radius;
+        const cy = player.y + player.radius;
+        const ix = item.x + item.w / 2;
+        const iy = item.y + item.h / 2 + (item.floatPhase ? Math.sin(item.floatPhase) * 4 : 0);
+        const dist = Math.hypot(cx - ix, cy - iy);
+
+        if (dist < player.radius + 12) {
+          // Collected item
+          if (item.type === 'coin') {
+            coins += 1;
+            distance += 80; // +10 score bonus
+            coinElem.innerText = coins;
+            sfxCoin();
+            // Coin burst particles
+            for (let k = 0; k < 6; k++) {
+              particles.push({
+                type: 'spark',
+                x: ix,
+                y: iy,
+                vx: (Math.random() - 0.5) * 6,
+                vy: (Math.random() - 0.5) * 6,
+                size: 3,
+                color: '#ffd32a',
+                life: 1
+              });
+            }
+          } else if (item.type === 'shield') {
+            player.hasShield = true;
+            sfxShield();
+            for (let k = 0; k < 10; k++) {
+              particles.push({
+                type: 'spark',
+                x: ix,
+                y: iy,
+                vx: (Math.random() - 0.5) * 7,
+                vy: (Math.random() - 0.5) * 7,
+                size: 4,
+                color: '#70a1ff',
+                life: 1
+              });
+            }
+          } else if (item.type === 'boost') {
+            player.boostTimer = 240; // 4 seconds boost
+            sfxShield();
+          }
+          items.splice(i, 1);
+          continue;
+        }
+
+        if (item.x + item.w < -30) items.splice(i, 1);
+      }
+
+      // Update Obstacles
       for (let i = obstacles.length - 1; i >= 0; i--) {
         const obs = obstacles[i];
-        obs.x -= currentSpeed;
+        const moveSpeed = activeSpeed + (obs.extraSpeed || 0);
+        obs.x -= moveSpeed;
 
-        if (obs.type === 'flyer') {
-          obs.wingPhase += 0.25;
+        if (obs.type.startsWith('flyer')) {
+          obs.phase += 0.25;
+        } else if (obs.type === 'rolling_hazard') {
+          obs.rot -= 0.2;
         }
 
-        // Collision
+        // Collision check
         if (checkCollision(player, obs)) {
-          playHitSound();
-          state = 'GAMEOVER';
-          if (score > hiScore) {
-            hiScore = score;
-            localStorage.setItem('pakijangan_hi', hiScore);
-            hiScoreElem.innerText = String(hiScore).padStart(5, '0');
+          if (player.boostTimer > 0) {
+            // Smash through obstacle during nitro boost!
+            sfxHit();
+            for (let k = 0; k < 12; k++) {
+              particles.push({
+                type: 'spark',
+                x: obs.x + obs.w / 2,
+                y: obs.y + obs.h / 2,
+                vx: (Math.random() - 0.5) * 10,
+                vy: (Math.random() - 0.5) * 10,
+                size: 4,
+                color: '#ff4757',
+                life: 1
+              });
+            }
+            obstacles.splice(i, 1);
+            continue;
           }
-          break;
+
+          if (player.hasShield) {
+            // Shield breaks and grants brief invulnerability
+            player.hasShield = false;
+            player.invulnerableTimer = 40;
+            sfxHit();
+            for (let k = 0; k < 15; k++) {
+              particles.push({
+                type: 'spark',
+                x: player.x + player.radius,
+                y: player.y + player.radius,
+                vx: (Math.random() - 0.5) * 8,
+                vy: (Math.random() - 0.5) * 8,
+                size: 4,
+                color: '#70a1ff',
+                life: 1
+              });
+            }
+            obstacles.splice(i, 1);
+            continue;
+          }
+
+          if (player.invulnerableTimer <= 0) {
+            // Actual Game Over
+            sfxHit();
+            state = 'GAMEOVER';
+            if (score > hiScore) {
+              hiScore = score;
+              localStorage.setItem('pakijangan_hi', hiScore);
+              hiScoreElem.innerText = String(hiScore).padStart(5, '0');
+            }
+            break;
+          }
         }
 
-        // Remove offscreen
-        if (obs.x + obs.w < -20) {
-          obstacles.splice(i, 1);
+        if (obs.x + obs.w < -40) obstacles.splice(i, 1);
+      }
+
+      // Update Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        if (p.type === 'ring') {
+          p.radius += 1.8;
+          p.life -= 0.05;
+        } else {
+          p.x += p.vx || 0;
+          p.y += p.vy || 0;
+          p.life -= 0.04;
         }
+        if (p.life <= 0) particles.splice(i, 1);
       }
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Interpolate Color helper
+    function lerpColor(a, b, amount) {
+      const ah = parseInt(a.replace(/#/g, ''), 16),
+            ar = ah >> 16, ag = (ah >> 8) & 0xff, ab = ah & 0xff,
+            bh = parseInt(b.replace(/#/g, ''), 16),
+            br = bh >> 16, bg = (bh >> 8) & 0xff, bb = bh & 0xff,
+            rr = ar + amount * (br - ar),
+            rg = ag + amount * (bg - ag),
+            rb = ab + amount * (bb - ab);
+      return `rgb(${Math.round(rr)}, ${Math.round(rg)}, ${Math.round(rb)})`;
+    }
 
-      // Sky background elements (clouds)
-      ctx.fillStyle = '#e8e8e8';
-      clouds.forEach(c => {
+    function draw() {
+      // Dynamic Sky background lerp (Day -> Sunset -> Night)
+      const dayColor = '#f5f6fa';
+      const nightColor = '#1e272e';
+      const currentBg = lerpColor(dayColor, nightColor, dayCycle);
+      ctx.fillStyle = currentBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Night Stars
+      if (dayCycle > 0.3) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${(dayCycle - 0.3) * 1.2})`;
+        stars.forEach(s => {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Distant mountain silhouettes
+      const mountainColor = lerpColor('#dcdde1', '#2f3640', dayCycle);
+      ctx.fillStyle = mountainColor;
+      mountains.forEach(m => {
         ctx.beginPath();
-        const x = c.x;
-        const y = c.y;
-        const s = c.scale;
-        ctx.arc(x, y, 14 * s, 0, Math.PI * 2);
-        ctx.arc(x + 12 * s, y - 6 * s, 16 * s, 0, Math.PI * 2);
-        ctx.arc(x + 26 * s, y, 12 * s, 0, Math.PI * 2);
+        ctx.moveTo(m.x, groundY);
+        ctx.lineTo(m.x + m.w / 2, groundY - m.h);
+        ctx.lineTo(m.x + m.w, groundY);
         ctx.fill();
       });
 
-      // Horizon line
-      ctx.strokeStyle = '#333';
+      // Clouds
+      const cloudColor = lerpColor('#ffffff', '#485460', dayCycle);
+      ctx.fillStyle = cloudColor;
+      clouds.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 14 * c.scale, 0, Math.PI * 2);
+        ctx.arc(c.x + 12 * c.scale, c.y - 6 * c.scale, 16 * c.scale, 0, Math.PI * 2);
+        ctx.arc(c.x + 26 * c.scale, c.y, 12 * c.scale, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Ground horizon line
+      const groundLineColor = lerpColor('#2f3542', '#718093', dayCycle);
+      ctx.strokeStyle = groundLineColor;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
       ctx.lineTo(canvas.width, groundY);
       ctx.stroke();
 
-      // Ground texture / dots
-      ctx.fillStyle = '#888';
-      groundTiles.forEach(g => {
-        g.dots.forEach(d => {
-          ctx.fillRect(g.x + d.dx, groundY + d.dy, 2, 2);
-        });
-      });
+      // Ground pattern dots
+      ctx.fillStyle = lerpColor('#747d8c', '#57606f', dayCycle);
+      const shift = (distance) % 40;
+      for (let x = -shift; x < canvas.width; x += 30) {
+        ctx.fillRect(x, groundY + 8, 8, 2);
+        ctx.fillRect(x + 14, groundY + 18, 4, 2);
+      }
 
-      // Dusts
-      dusts.forEach(d => {
-        ctx.fillStyle = `rgba(100, 100, 100, ${d.life})`;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Draw obstacles
-      obstacles.forEach(obs => {
-        if (obs.type === 'ground') {
-          // Pixelated cactus / barriers
-          ctx.fillStyle = '#222';
-          for (let k = 0; k < obs.count; k++) {
-            const ox = obs.x + k * 18;
-            const ow = 14;
-            const oh = obs.h;
-            const oy = groundY - oh;
-
-            // Main trunk
-            ctx.fillRect(ox + 4, oy, 6, oh);
-            // Top round cap
-            ctx.fillRect(ox + 5, oy - 2, 4, 2);
-            // Left arm
-            ctx.fillRect(ox, oy + 10, 4, 10);
-            ctx.fillRect(ox, oy + 8, 4, 3);
-            ctx.fillRect(ox + 2, oy + 17, 3, 3);
-            // Right arm
-            ctx.fillRect(ox + 10, oy + 14, 4, 10);
-            ctx.fillRect(ox + 10, oy + 12, 4, 3);
-            ctx.fillRect(ox + 9, oy + 21, 3, 3);
-          }
-        } else if (obs.type === 'flyer') {
-          // Flying Pterodactyl / Bat-style shape
-          ctx.fillStyle = '#111';
-          const wingUp = Math.sin(obs.wingPhase) > 0;
-          const fx = obs.x;
-          const fy = obs.y;
-
-          // Body
-          ctx.fillRect(fx + 8, fy + 8, 16, 6);
-          // Beak/Head
-          ctx.fillRect(fx + 2, fy + 6, 8, 4);
-          ctx.fillRect(fx, fy + 7, 3, 2);
-          // Wing
-          if (wingUp) {
-            ctx.fillRect(fx + 10, fy - 4, 10, 12);
-            ctx.fillRect(fx + 12, fy - 8, 6, 4);
-          } else {
-            ctx.fillRect(fx + 10, fy + 8, 10, 12);
-            ctx.fillRect(fx + 12, fy + 16, 6, 4);
-          }
+      // Draw Items (Coins & Powerups)
+      items.forEach(it => {
+        const iy = it.y + (it.floatPhase ? Math.sin(it.floatPhase) * 4 : 0);
+        if (it.type === 'coin') {
+          ctx.save();
+          ctx.translate(it.x + it.w / 2, iy + it.h / 2);
+          ctx.scale(Math.cos(it.rot), 1);
+          ctx.fillStyle = '#ffd32a';
+          ctx.beginPath();
+          ctx.arc(0, 0, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#d4ac0d';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#b7950b';
+          ctx.font = 'bold 9px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('P', 0, 3);
+          ctx.restore();
+        } else if (it.type === 'shield') {
+          ctx.save();
+          ctx.translate(it.x + it.w / 2, iy + it.h / 2);
+          ctx.fillStyle = '#0984e3';
+          ctx.beginPath();
+          ctx.arc(0, 0, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = '11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🛡️', 0, 4);
+          ctx.restore();
+        } else if (it.type === 'boost') {
+          ctx.save();
+          ctx.translate(it.x + it.w / 2, iy + it.h / 2);
+          ctx.fillStyle = '#eb4d4b';
+          ctx.beginPath();
+          ctx.arc(0, 0, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = '11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🔥', 0, 4);
+          ctx.restore();
         }
       });
 
-      // Draw Player
+      // Draw Obstacles
+      obstacles.forEach(obs => {
+        if (obs.type === 'cactus') {
+          ctx.fillStyle = lerpColor('#2d3436', '#f1f2f6', dayCycle * 0.7);
+          for (let k = 0; k < obs.count; k++) {
+            const ox = obs.x + k * 18;
+            const oh = obs.h;
+            const oy = groundY - oh;
+            ctx.fillRect(ox + 5, oy, 6, oh);
+            ctx.fillRect(ox + 6, oy - 2, 4, 2);
+            ctx.fillRect(ox + 1, oy + 10, 4, 9);
+            ctx.fillRect(ox + 11, oy + 14, 4, 9);
+          }
+        } else if (obs.type === 'rolling_hazard') {
+          // Rolling spiked tire
+          ctx.save();
+          ctx.translate(obs.x + obs.radius, obs.y + obs.radius);
+          ctx.rotate(obs.rot);
+          ctx.fillStyle = '#e84118';
+          ctx.beginPath();
+          ctx.arc(0, 0, obs.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#2f3542';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          // Spikes
+          ctx.fillStyle = '#2f3542';
+          for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
+            ctx.fillRect(Math.cos(a) * (obs.radius - 2), Math.sin(a) * (obs.radius - 2), 4, 4);
+          }
+          ctx.restore();
+        } else if (obs.type === 'flyer_low' || obs.type === 'flyer_mid') {
+          // Pterodactyl / Bat Drone
+          ctx.save();
+          const wingUp = Math.sin(obs.phase) > 0;
+          ctx.fillStyle = obs.type === 'flyer_low' ? '#e74c3c' : '#2c3e50';
+          // Body
+          ctx.fillRect(obs.x + 8, obs.y + 6, 16, 6);
+          // Head / beak
+          ctx.fillRect(obs.x + 2, obs.y + 4, 8, 4);
+          // Wings
+          if (wingUp) {
+            ctx.fillRect(obs.x + 10, obs.y - 6, 10, 12);
+          } else {
+            ctx.fillRect(obs.x + 10, obs.y + 8, 10, 12);
+          }
+          ctx.restore();
+        } else if (obs.type === 'barrier_double') {
+          // Red & White safety road block
+          ctx.fillStyle = '#eb4d4b';
+          ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(obs.x + 6, obs.y, 8, obs.h);
+          ctx.fillRect(obs.x + 22, obs.y, 8, obs.h);
+          ctx.fillRect(obs.x + 36, obs.y, 6, obs.h);
+        }
+      });
+
+      // Draw Particles
+      particles.forEach(p => {
+        if (p.type === 'ring') {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 2 * p.life;
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.life;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      // Draw Rolling Player
       player.draw();
 
-      // Overlays for Game States
+      // UI Overlays for Game States
       if (state === 'START') {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = '#111';
-        ctx.font = '16px "Press Start 2P", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('PAKIJANGAN NO INTERNET GAME', canvas.width / 2, 110);
-
-        ctx.font = '12px "Press Start 2P", monospace';
-        ctx.fillStyle = '#555';
-        ctx.fillText('TEKAN SPASI / KLIK UNTUK MULAI', canvas.width / 2, 160);
-
-        ctx.font = '11px "Outfit", sans-serif';
-        ctx.fillStyle = '#777';
-        ctx.fillText('Gelindingkan logo Pakijangan, lompati rintangan kaktus & burung!', canvas.width / 2, 200);
-      } else if (state === 'GAMEOVER') {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         ctx.fillStyle = '#ffffff';
+        ctx.font = '16px "Press Start 2P", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('PAKIJANGAN RUNNER', canvas.width / 2, 100);
+
+        ctx.font = '11px "Press Start 2P", monospace';
+        ctx.fillStyle = '#ffdd59';
+        ctx.fillText('TEKAN SPASI / KLIK UNTUK MULAI', canvas.width / 2, 145);
+
+        ctx.font = '12px "Outfit", sans-serif';
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText('Fitur Baru: Double Jump (Lompat 2x) & Powerup Perisai / Nitro!', canvas.width / 2, 190);
+        ctx.fillText('Hati-hati dengan Burung Merah (Harus Merunduk / Duck) & Roda Berduri!', canvas.width / 2, 215);
+      } else if (state === 'GAMEOVER') {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#ff4757';
         ctx.font = '22px "Press Start 2P", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('GAME OVER', canvas.width / 2, 110);
+        ctx.fillText('GAME OVER', canvas.width / 2, 105);
 
         ctx.font = '12px "Press Start 2P", monospace';
         ctx.fillStyle = '#ffdd59';
-        ctx.fillText(`SKOR AKHIR: ${score}`, canvas.width / 2, 150);
+        ctx.fillText(`SKOR: ${score}   KOIN: ${coins}`, canvas.width / 2, 150);
 
-        ctx.font = '11px "Press Start 2P", monospace';
+        ctx.font = '10px "Press Start 2P", monospace';
         ctx.fillStyle = '#ffffff';
-        ctx.fillText('TEKAN SPASI ATAU KLIK UNTUK MAIN LAGI', canvas.width / 2, 195);
+        ctx.fillText('TEKAN SPASI ATAU TAP UNTUK MAIN LAGI', canvas.width / 2, 200);
       }
     }
 
@@ -694,7 +1109,7 @@
     }
 
     // Input handlers
-    function handleAction() {
+    function handleJump() {
       initAudio();
       if (state === 'START' || state === 'GAMEOVER') {
         restartGame();
@@ -706,12 +1121,10 @@
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space' || e.code === 'ArrowUp') {
         e.preventDefault();
-        handleAction();
+        handleJump();
       } else if (e.code === 'ArrowDown') {
         e.preventDefault();
-        if (state === 'RUNNING') {
-          player.isDucking = true;
-        }
+        if (state === 'RUNNING') player.isDucking = true;
       }
     });
 
@@ -723,12 +1136,12 @@
 
     canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      handleAction();
+      handleJump();
     });
 
     document.getElementById('mobileJumpBtn').addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      handleAction();
+      handleJump();
     });
 
     const duckBtn = document.getElementById('mobileDuckBtn');
@@ -746,7 +1159,7 @@
     });
 
     // Start
-    initEnvironment();
+    initBackground();
     requestAnimationFrame(gameLoop);
   </script>
 </body>
