@@ -3,27 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0c16" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Pakijangan Cyber Runner 2024</title>
+  <meta name="theme-color" content="#f7f7f7" />
+  <title>Pakijangan Dino Runner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
-      --bg-dark: #070913;
-      --panel-bg: rgba(18, 22, 38, 0.75);
-      --neon-cyan: #00f2fe;
-      --neon-blue: #4facfe;
-      --neon-pink: #ff0844;
-      --neon-orange: #ffb199;
-      --neon-yellow: #f6d365;
-      --neon-green: #00f5a0;
+      --dino-bg: #f7f7f7;
+      --dino-ink: #535353;
+      --dino-dark: #222222;
+      --dino-gray: #757575;
+      --dino-border: #dcdcdc;
     }
 
     * {
@@ -41,355 +36,204 @@
       height: 100%;
       min-height: 100vh;
       min-height: -webkit-fill-available;
-      background: var(--bg-dark);
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(79, 172, 254, 0.12) 0%, transparent 60%),
-        radial-gradient(circle at 100% 100%, rgba(255, 8, 68, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 0% 100%, rgba(0, 245, 160, 0.06) 0%, transparent 50%);
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--dino-bg);
+      color: var(--dino-ink);
+      font-family: 'Press Start 2P', monospace;
       overflow: hidden;
       position: fixed;
       touch-action: none;
     }
 
-    .app-viewport {
+    .app-wrapper {
       display: flex;
       flex-direction: column;
       width: 100%;
       height: 100%;
-      max-width: 960px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(14px + var(--safe-left));
+      padding: calc(12px + var(--safe-top)) calc(16px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(16px + var(--safe-left));
       box-sizing: border-box;
       justify-content: space-between;
     }
 
-    /* Modern Glass Header */
-    .top-bar {
+    /* Top Chrome Dino Style Header */
+    .top-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 100%;
       flex-shrink: 0;
-      gap: 10px;
-      padding: 10px 14px;
-      background: var(--panel-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-      margin-bottom: 8px;
+      padding: 4px 2px 8px;
     }
 
-    .brand {
+    .brand-section {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-logo {
-      width: 38px;
-      height: 38px;
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: #000;
-      border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(0, 242, 254, 0.4);
+      background: #fff;
+      border: 1.5px solid var(--dino-dark);
       flex-shrink: 0;
     }
 
-    .brand-text h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #fff, #a1c4fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
+    .brand-title {
+      font-size: 11px;
+      color: var(--dino-dark);
+      line-height: 1.3;
     }
 
-    .brand-text p {
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.5);
+    .brand-sub {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      color: var(--dino-gray);
       font-weight: 600;
-      letter-spacing: 0.5px;
     }
 
-    .hud-metrics {
+    .dino-scoreboard {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .stat-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-family: 'Space Grotesk', monospace;
+      gap: 12px;
       font-size: 12px;
-      font-weight: 700;
+      letter-spacing: 1px;
     }
 
-    .stat-pill.coins {
-      color: #ffd32a;
-      border-color: rgba(255, 211, 42, 0.25);
-      background: rgba(255, 211, 42, 0.08);
+    .score-hi {
+      color: var(--dino-gray);
     }
 
-    .stat-pill.hi {
-      color: rgba(255, 255, 255, 0.6);
-    }
-    .stat-pill.hi span { color: #fff; }
-
-    .stat-pill.score {
-      color: var(--neon-cyan);
-      border-color: rgba(0, 242, 254, 0.3);
-      background: rgba(0, 242, 254, 0.08);
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+    .score-current {
+      color: var(--dino-dark);
+      font-weight: bold;
     }
 
-    /* Game Arena Container */
-    .arena-container {
+    /* Game Stage Canvas */
+    .game-stage {
       position: relative;
       width: 100%;
       flex: 1;
-      min-height: 200px;
+      min-height: 180px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 20px;
+      background: #ffffff;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
       overflow: hidden;
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.6), inset 0 0 50px rgba(0, 242, 254, 0.05);
     }
 
     #gameCanvas {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
+      background: #ffffff;
     }
 
-    /* Active Buff / Powerup Floating HUD */
-    .hud-powers {
-      position: absolute;
-      top: 14px;
-      left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .power-badge {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-      animation: floatBadge 1s infinite alternate ease-in-out;
-    }
-
-    .power-badge.shield {
-      background: rgba(0, 168, 255, 0.85);
-      border: 1px solid #00f2fe;
-      color: #fff;
-    }
-
-    .power-badge.nitro {
-      background: rgba(255, 71, 87, 0.85);
-      border: 1px solid #ff6b81;
-      color: #fff;
-    }
-
-    @keyframes floatBadge {
-      from { transform: translateY(0); }
-      to { transform: translateY(-3px); }
-    }
-
-    /* Modern Tactile Gamepad Controls */
-    .gamepad-area {
+    /* Clean Minimalist Dino Touch Pad */
+    .touch-pad {
       display: flex;
       width: 100%;
-      gap: 14px;
+      gap: 12px;
       margin-top: 10px;
       flex-shrink: 0;
     }
 
-    .pad-btn {
+    .touch-btn {
       flex: 1;
-      height: 72px;
-      border-radius: 18px;
-      border: none;
+      height: 58px;
+      background: #ffffff;
+      border: 2px solid var(--dino-dark);
+      border-radius: 8px;
+      color: var(--dino-dark);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 1px;
+      gap: 8px;
+      box-shadow: 0 3px 0 var(--dino-dark);
       cursor: pointer;
       touch-action: none;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.05s ease;
     }
 
-    .pad-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+    .touch-btn:active, .touch-btn.active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--dino-dark);
+      background: #eeeeee;
     }
 
-    .pad-btn.jump {
-      background: linear-gradient(180deg, #1e58ea 0%, #0d2b7a 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 0 #071746, 0 12px 25px rgba(30, 88, 234, 0.4);
-    }
-
-    .pad-btn.jump:active, .pad-btn.jump.active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #071746, 0 4px 12px rgba(30, 88, 234, 0.3);
-      background: linear-gradient(180deg, #2765ff 0%, #10338f 100%);
-    }
-
-    .pad-btn.duck {
-      background: linear-gradient(180deg, #e83a59 0%, #7d1729 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 0 #470a14, 0 12px 25px rgba(232, 58, 89, 0.35);
-    }
-
-    .pad-btn.duck:active, .pad-btn.duck.active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #470a14, 0 4px 12px rgba(232, 58, 89, 0.25);
-      background: linear-gradient(180deg, #ff4d6d 0%, #991c32 100%);
-    }
-
-    .btn-icon {
-      font-size: 22px;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-    }
-
-    .btn-sub {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      opacity: 0.75;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .footer-bar {
+    .desktop-keys {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      font-family: 'Outfit', sans-serif;
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.4);
+      color: var(--dino-gray);
       margin-top: 6px;
       padding: 0 4px;
     }
 
-    .footer-bar a {
-      color: var(--neon-cyan);
-      text-decoration: none;
-      font-weight: 700;
+    .kbd {
+      background: #e8e8e8;
+      border: 1px solid #ccc;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 10px;
+      color: #333;
     }
 
     @media (max-width: 480px) {
-      .app-viewport {
+      .app-wrapper {
         padding: calc(6px + var(--safe-top)) 10px calc(8px + var(--safe-bottom)) 10px;
       }
-      .top-bar {
-        padding: 8px 10px;
+      .brand-logo-img { width: 28px; height: 28px; }
+      .brand-title { font-size: 9px; }
+      .brand-sub { font-size: 9px; }
+      .dino-scoreboard { font-size: 10px; gap: 8px; }
+      .touch-btn {
+        height: 52px;
+        font-size: 11px;
       }
-      .brand-logo { width: 32px; height: 32px; }
-      .brand-text h1 { font-size: 12px; }
-      .brand-text p { font-size: 9px; }
-      .stat-pill {
-        font-size: 10px;
-        padding: 5px 8px;
-        gap: 4px;
-      }
-      .stat-pill.hi { display: none; }
-      .pad-btn {
-        height: 62px;
-        font-size: 13px;
-        border-radius: 14px;
-      }
-      .btn-icon { font-size: 18px; }
-      .footer-bar { display: none; }
+      .desktop-keys { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="app-viewport">
-    <!-- Top Bar -->
-    <header class="top-bar">
-      <div class="brand">
-        <img src="logo.png" alt="Logo" class="brand-logo" />
-        <div class="brand-text">
-          <h1>PAKIJANGAN</h1>
-          <p>KIDUL GILL &bull; 2024</p>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand-section">
+        <img src="logo.png" alt="Logo" class="brand-logo-img" />
+        <div>
+          <div class="brand-title">PAKIJANGAN</div>
+          <div class="brand-sub">Kidul Gill 2024</div>
         </div>
       </div>
-      <div class="hud-metrics">
-        <div class="stat-pill coins">🪙 <span id="coinCount">0</span></div>
-        <div class="stat-pill hi">HI <span id="hiScore">00000</span></div>
-        <div class="stat-pill score">⭐ <span id="currentScore">00000</span></div>
+      <div class="dino-scoreboard">
+        <span class="score-hi">HI <span id="hiScore">00000</span></span>
+        <span class="score-current"><span id="currentScore">00000</span></span>
       </div>
     </header>
 
-    <!-- Canvas Game Arena -->
-    <main class="arena-container" id="arenaContainer">
-      <canvas id="gameCanvas" width="960" height="380"></canvas>
-      <div class="hud-powers">
-        <div id="shieldHud" class="power-badge shield">🛡️ SHIELD AKTIF</div>
-        <div id="boostHud" class="power-badge nitro">🔥 NITRO SPEED</div>
-      </div>
+    <!-- Canvas -->
+    <main class="game-stage" id="stage">
+      <canvas id="gameCanvas" width="860" height="300"></canvas>
     </main>
 
-    <!-- Tactile Gamepad Controls -->
-    <section class="gamepad-area">
-      <button class="pad-btn jump" id="btnJump">
-        <span class="btn-icon">🚀</span>
-        <div>
-          <span>LOMPAT</span>
-          <span class="btn-sub">Double Jump (2x)</span>
-        </div>
-      </button>
-      <button class="pad-btn duck" id="btnDuck">
-        <span class="btn-icon">🛡️</span>
-        <div>
-          <span>MERUNDUK</span>
-          <span class="btn-sub">Tahan Duck</span>
-        </div>
-      </button>
+    <!-- Minimalist Buttons -->
+    <section class="touch-pad">
+      <button class="touch-btn" id="btnJump">▲ LOMPAT</button>
+      <button class="touch-btn" id="btnDuck">▼ MERUNDUK</button>
     </section>
 
-    <footer class="footer-bar">
-      <div>🎮 <strong>PC:</strong> [SPASI / ▲] Lompat &bull; [▼] Duck</div>
-      <div><a href="https://peduli.sangkolo.my.id">peduli.sangkolo.my.id</a></div>
+    <footer class="desktop-keys">
+      <div>Keyboard: <span class="kbd">SPASI / ▲</span> Lompat &bull; <span class="kbd">▼</span> Duck</div>
+      <div>peduli.sangkolo.my.id</div>
     </footer>
   </div>
 
@@ -398,18 +242,14 @@
     const ctx = canvas.getContext('2d');
     const scoreElem = document.getElementById('currentScore');
     const hiScoreElem = document.getElementById('hiScore');
-    const coinElem = document.getElementById('coinCount');
-    const shieldHud = document.getElementById('shieldHud');
-    const boostHud = document.getElementById('boostHud');
     const btnJump = document.getElementById('btnJump');
     const btnDuck = document.getElementById('btnDuck');
-    const arenaContainer = document.getElementById('arenaContainer');
+    const stage = document.getElementById('stage');
 
-    // Prevent zoom/pull gestures on mobile
+    // Prevent scrolling / zoom on mobile
     document.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
-    document.addEventListener('gesturestart', (e) => { e.preventDefault(); });
 
-    // Audio SFX Synthesis (Web Audio API)
+    // Audio SFX Synthesis (Classic 8-bit Beeper)
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
@@ -418,7 +258,7 @@
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    function playTone(freq, type = 'square', duration = 0.1, gainVal = 0.15, slideTo = null) {
+    function playTone(freq, type = 'square', duration = 0.1, gainVal = 0.12, slideTo = null) {
       if (!audioCtx) return;
       try {
         const osc = audioCtx.createOscillator();
@@ -437,311 +277,189 @@
       } catch (e) {}
     }
 
-    function sfxJump() { playTone(160, 'triangle', 0.14, 0.2, 520); }
-    function sfxDoubleJump() { playTone(320, 'sine', 0.16, 0.25, 820); }
-    function sfxCoin() { playTone(987.77, 'sine', 0.1, 0.18, 1318.5); }
-    function sfxShield() { playTone(440, 'triangle', 0.25, 0.22, 880); }
-    function sfxHit() { playTone(180, 'sawtooth', 0.28, 0.35, 35); }
+    function sfxJump() { playTone(180, 'square', 0.1, 0.12, 440); }
+    function sfxHit() { playTone(140, 'sawtooth', 0.22, 0.2, 40); }
     function sfxMilestone() {
-      playTone(523.25, 'sine', 0.08, 0.15);
-      setTimeout(() => playTone(659.25, 'sine', 0.08, 0.15), 90);
-      setTimeout(() => playTone(783.99, 'sine', 0.14, 0.18), 180);
+      playTone(587, 'sine', 0.08, 0.1);
+      setTimeout(() => playTone(880, 'sine', 0.12, 0.1), 100);
     }
 
     // Logo image
     const logoImg = new Image();
     logoImg.src = 'logo.png';
 
-    // Game Variables
+    // Game Variables (Chrome Dino Classic feel)
     let state = 'START'; // START, RUNNING, GAMEOVER
     let score = 0;
-    let coins = 0;
-    let hiScore = localStorage.getItem('pakijangan_hi') || 0;
+    let hiScore = localStorage.getItem('pakijangan_dino_hi') || 0;
     hiScoreElem.innerText = String(Math.floor(hiScore)).padStart(5, '0');
 
-    let baseSpeed = 6.8;
+    let baseSpeed = 6.0;
     let currentSpeed = baseSpeed;
     let distance = 0;
     let lastMilestone = 0;
 
-    const groundY = 295;
+    const groundY = 240;
 
-    // Day/Night and Cyber Theme Progression
-    let gameTime = 0;
-
-    // Rolling Player
+    // Rolling Logo Player
     const player = {
-      x: 80,
-      y: groundY - 56,
-      radius: 28,
+      x: 60,
+      y: groundY - 48,
+      radius: 24,
       vy: 0,
-      gravity: 0.78,
-      jumpPower: -14.2,
-      jumpCount: 0,
-      maxJumps: 2,
+      gravity: 0.74,
+      jumpPower: -13.5,
       isGrounded: true,
       rotation: 0,
       isDucking: false,
-      hasShield: false,
-      boostTimer: 0,
-      invulnerableTimer: 0,
 
       reset() {
-        this.x = 80;
-        this.radius = 28;
+        this.x = 60;
+        this.radius = 24;
         this.y = groundY - this.radius * 2;
         this.vy = 0;
-        this.jumpCount = 0;
         this.isGrounded = true;
         this.rotation = 0;
         this.isDucking = false;
-        this.hasShield = false;
-        this.boostTimer = 0;
-        this.invulnerableTimer = 0;
       },
 
       jump() {
-        if (this.jumpCount < this.maxJumps) {
-          this.jumpCount++;
-          this.vy = this.jumpCount === 1 ? this.jumpPower : this.jumpPower * 0.9;
+        if (this.isGrounded) {
+          this.vy = this.jumpPower;
           this.isGrounded = false;
-          if (this.jumpCount === 1) sfxJump();
-          else sfxDoubleJump();
-
-          particles.push({
-            type: 'ring',
-            x: this.x + this.radius,
-            y: this.y + this.radius * 2,
-            radius: 6,
-            maxRadius: 36,
-            color: this.jumpCount === 1 ? 'rgba(0, 242, 254, 0.8)' : 'rgba(255, 8, 68, 0.9)',
-            life: 1
-          });
+          sfxJump();
         }
       },
 
       update() {
-        if (this.boostTimer > 0) this.boostTimer--;
-        if (this.invulnerableTimer > 0) this.invulnerableTimer--;
-
-        const activeSpeed = this.boostTimer > 0 ? currentSpeed * 1.5 : currentSpeed;
-        this.rotation += (activeSpeed / this.radius);
+        // Roll rotation purely matching speed
+        this.rotation += (currentSpeed / this.radius);
 
         if (this.isDucking && this.isGrounded) {
-          this.radius = 18;
+          this.radius = 16;
         } else {
-          this.radius = 28;
+          this.radius = 24;
         }
 
         this.vy += this.gravity;
         this.y += this.vy;
 
-        const targetY = groundY - this.radius * 2;
-        if (this.y >= targetY) {
-          this.y = targetY;
+        const normalY = groundY - this.radius * 2;
+        if (this.y >= normalY) {
+          this.y = normalY;
           this.vy = 0;
           this.isGrounded = true;
-          this.jumpCount = 0;
-        }
-
-        // Particle sparks when rolling or boosting
-        if (this.isGrounded && Math.random() < (this.boostTimer > 0 ? 0.9 : 0.3)) {
-          particles.push({
-            type: 'spark',
-            x: this.x + 4,
-            y: groundY - 2,
-            vx: (Math.random() - 0.5) * 3 - currentSpeed * 0.5,
-            vy: -Math.random() * 3,
-            size: Math.random() * 3 + 2,
-            color: this.boostTimer > 0 ? '#ff0844' : '#00f2fe',
-            life: 1
-          });
         }
       },
 
       draw() {
+        ctx.save();
         const cx = this.x + this.radius;
         const cy = this.y + this.radius;
-
-        // Draw Energy Trail
-        if (this.boostTimer > 0) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cx - this.radius * 1.3, cy, this.radius * 0.9, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255, 8, 68, 0.4)';
-          ctx.filter = 'blur(6px)';
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Shield Bubble Aura
-        if (this.hasShield) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cx, cy, this.radius + 10, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(0, 242, 254, ${0.7 + Math.sin(Date.now() * 0.01) * 0.3})`;
-          ctx.lineWidth = 3.5;
-          ctx.shadowColor = '#00f2fe';
-          ctx.shadowBlur = 15;
-          ctx.stroke();
-          ctx.fillStyle = 'rgba(0, 242, 254, 0.15)';
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Rolling Badge
-        ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(this.rotation);
-
-        if (this.invulnerableTimer > 0 && Math.floor(Date.now() / 60) % 2 === 0) {
-          ctx.globalAlpha = 0.4;
-        }
-
-        // Outer glow
-        ctx.shadowColor = this.boostTimer > 0 ? '#ff0844' : 'rgba(0, 242, 254, 0.5)';
-        ctx.shadowBlur = 12;
 
         if (logoImg.complete && logoImg.naturalWidth > 0) {
           ctx.drawImage(logoImg, -this.radius, -this.radius, this.radius * 2, this.radius * 2);
         } else {
-          ctx.fillStyle = '#111';
+          ctx.fillStyle = '#535353';
           ctx.beginPath();
           ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
+
+        // Pixel dust when running
+        if (this.isGrounded && Math.random() < 0.25) {
+          dusts.push({
+            x: this.x,
+            y: groundY - 2,
+            size: Math.random() > 0.5 ? 2 : 3,
+            life: 1
+          });
+        }
       }
     };
 
-    // Environment & Lists
+    // Dino Environment Lists
     let obstacles = [];
-    let items = [];
-    let particles = [];
-    let stars = [];
-    let cityTowers = [];
+    let clouds = [];
+    let groundBumps = [];
+    let dusts = [];
     let nextObstacleTimer = 0;
-    let nextItemTimer = 0;
 
-    function initBackground() {
-      stars = [];
-      for (let i = 0; i < 45; i++) {
-        stars.push({
+    function initEnvironment() {
+      clouds = [];
+      for (let i = 0; i < 4; i++) {
+        clouds.push({
           x: Math.random() * canvas.width,
-          y: Math.random() * (groundY - 80),
-          size: Math.random() * 2 + 1,
-          alpha: Math.random()
+          y: 35 + Math.random() * 70,
+          speed: 0.5 + Math.random() * 0.5
         });
       }
 
-      cityTowers = [];
-      for (let x = 0; x < canvas.width + 250; x += 60) {
-        cityTowers.push({
+      groundBumps = [];
+      for (let x = 0; x < canvas.width + 60; x += 25) {
+        groundBumps.push({
           x: x,
-          w: 45 + Math.random() * 35,
-          h: 60 + Math.random() * 120,
-          color: Math.random() > 0.5 ? 'rgba(25, 30, 60, 0.85)' : 'rgba(15, 20, 45, 0.9)',
-          windows: Math.random() > 0.3
+          len: Math.floor(Math.random() * 12) + 4,
+          offsetY: Math.random() * 14 + 6
         });
       }
     }
 
+    // Varied Dino Obstacles (Cactus & Pterodactyls)
     function spawnObstacle() {
-      const p = Math.random();
+      const r = Math.random();
 
-      if (score > 250 && p < 0.26) {
-        // Laser Drone (Must duck under)
-        obstacles.push({
-          type: 'laser_drone',
-          x: canvas.width + 40,
-          y: groundY - 36,
-          w: 36,
-          h: 22,
-          phase: 0
-        });
-      } else if (score > 150 && p < 0.44) {
-        // Cyber Spiked Wheel (Fast Rolling)
-        obstacles.push({
-          type: 'cyber_wheel',
-          x: canvas.width + 40,
-          y: groundY - 28,
-          radius: 14,
-          w: 28,
-          h: 28,
-          extraSpeed: 2.2,
-          rot: 0
-        });
-      } else if (score > 350 && p < 0.62) {
-        // High Neon Bird
-        obstacles.push({
-          type: 'neon_bird',
-          x: canvas.width + 40,
-          y: groundY - 76,
-          w: 38,
-          h: 22,
-          phase: 0
-        });
-      } else if (score > 500 && p < 0.78) {
-        // Cyber Barrier Double
-        obstacles.push({
-          type: 'neon_barrier',
-          x: canvas.width + 40,
-          y: groundY - 48,
-          w: 52,
-          h: 48
-        });
-      } else {
-        // Neon Spikes / Crystal Pillars
-        const count = score > 600 ? (Math.random() < 0.4 ? 3 : 2) : (score > 200 ? (Math.random() < 0.5 ? 2 : 1) : 1);
-        obstacles.push({
-          type: 'crystal_spike',
-          x: canvas.width + 40,
-          y: groundY - 42,
-          w: count * 18 + (count - 1) * 4,
-          h: 42,
-          count: count
-        });
-      }
-    }
-
-    function spawnItems() {
-      const isPowerup = Math.random() < 0.28;
-      if (isPowerup) {
-        const type = Math.random() < 0.6 ? 'shield' : 'boost';
-        items.push({
-          type: type,
-          x: canvas.width + 30,
-          y: groundY - (60 + Math.random() * 60),
-          w: 26,
-          h: 26,
-          floatPhase: Math.random() * Math.PI
-        });
-      } else {
-        const coinCount = Math.floor(Math.random() * 3) + 1;
-        const startY = groundY - (45 + Math.random() * 55);
-        for (let i = 0; i < coinCount; i++) {
-          items.push({
-            type: 'coin',
-            x: canvas.width + 30 + i * 32,
-            y: startY - Math.sin((i / 2) * Math.PI) * 28,
-            w: 20,
-            h: 20,
-            rot: 0
-          });
+      if (score > 250 && r < 0.35) {
+        // Pterodactyl Bird (High, Mid, or Low)
+        let birdY;
+        if (r < 0.12) {
+          birdY = groundY - 32; // Low flyer: MUST DUCK
+        } else if (r < 0.24) {
+          birdY = groundY - 60; // Mid flyer: Jump or run under
+        } else {
+          birdY = groundY - 85; // High flyer
         }
+
+        obstacles.push({
+          type: 'bird',
+          x: canvas.width + 20,
+          y: birdY,
+          w: 34,
+          h: 22,
+          wingPhase: 0
+        });
+      } else {
+        // Classic Dino Cactus (Small, Large, Double, Triple)
+        const isLarge = score > 150 && Math.random() < 0.45;
+        const count = score > 400 ? (Math.random() < 0.4 ? 3 : (Math.random() < 0.5 ? 2 : 1)) : (score > 100 && Math.random() < 0.4 ? 2 : 1);
+        const h = isLarge ? 44 : 32;
+        const w = count * (isLarge ? 18 : 14) + (count - 1) * 3;
+
+        obstacles.push({
+          type: 'cactus',
+          x: canvas.width + 20,
+          y: groundY - h,
+          w: w,
+          h: h,
+          count: count,
+          isLarge: isLarge
+        });
       }
     }
 
     function checkCollision(p, obs) {
-      const px = p.x + 5;
-      const py = p.y + 5;
-      const pw = p.radius * 2 - 10;
-      const ph = p.radius * 2 - 10;
+      const px = p.x + 3;
+      const py = p.y + 3;
+      const pw = p.radius * 2 - 6;
+      const ph = p.radius * 2 - 6;
 
-      const ox = obs.x + 3;
-      const oy = obs.y + 3;
-      const ow = obs.w - 6;
-      const oh = obs.h - 6;
+      const ox = obs.x + 2;
+      const oy = obs.y + 2;
+      const ow = obs.w - 4;
+      const oh = obs.h - 4;
 
       return (
         px < ox + ow &&
@@ -755,26 +473,20 @@
       initAudio();
       state = 'RUNNING';
       score = 0;
-      coins = 0;
       distance = 0;
       currentSpeed = baseSpeed;
       lastMilestone = 0;
       obstacles = [];
-      items = [];
-      particles = [];
+      dusts = [];
       player.reset();
-      coinElem.innerText = '0';
-      nextObstacleTimer = 60;
-      nextItemTimer = 100;
+      nextObstacleTimer = 60 + Math.random() * 40;
     }
 
     function update() {
       if (state !== 'RUNNING') return;
 
-      gameTime++;
-      const activeSpeed = player.boostTimer > 0 ? currentSpeed * 1.5 : currentSpeed;
-      distance += activeSpeed;
-      score = Math.floor(distance / 8);
+      distance += currentSpeed;
+      score = Math.floor(distance / 9);
       scoreElem.innerText = String(score).padStart(5, '0');
 
       if (score > 0 && Math.floor(score / 100) > lastMilestone) {
@@ -782,484 +494,181 @@
         sfxMilestone();
       }
 
-      currentSpeed = baseSpeed + Math.min(score * 0.006, 9.0);
+      currentSpeed = baseSpeed + Math.min(score * 0.004, 7.5);
       player.update();
 
-      // Update Powerup Indicators
-      shieldHud.style.display = player.hasShield ? 'flex' : 'none';
-      boostHud.style.display = player.boostTimer > 0 ? 'flex' : 'none';
-
-      // Background buildings scroll
-      cityTowers.forEach(t => {
-        t.x -= activeSpeed * 0.2;
-        if (t.x + t.w < 0) t.x = canvas.width + Math.random() * 40;
+      // Clouds
+      clouds.forEach(c => {
+        c.x -= c.speed;
+        if (c.x < -60) {
+          c.x = canvas.width + 40;
+          c.y = 35 + Math.random() * 70;
+        }
       });
 
-      // Spawn timers
+      // Ground bumps
+      groundBumps.forEach(g => {
+        g.x -= currentSpeed;
+        if (g.x < -30) g.x += canvas.width + 50;
+      });
+
+      // Dusts
+      for (let i = dusts.length - 1; i >= 0; i--) {
+        dusts[i].x -= currentSpeed * 0.8;
+        dusts[i].life -= 0.05;
+        if (dusts[i].life <= 0) dusts.splice(i, 1);
+      }
+
+      // Obstacles timer
       nextObstacleTimer--;
       if (nextObstacleTimer <= 0) {
         spawnObstacle();
-        const minGap = Math.max(42, 100 - currentSpeed * 4);
-        nextObstacleTimer = minGap + Math.random() * 50;
+        const minGap = Math.max(50, 110 - currentSpeed * 4);
+        nextObstacleTimer = minGap + Math.random() * 55;
       }
 
-      nextItemTimer--;
-      if (nextItemTimer <= 0) {
-        spawnItems();
-        nextItemTimer = 85 + Math.random() * 110;
-      }
-
-      // Update Items
-      for (let i = items.length - 1; i >= 0; i--) {
-        const item = items[i];
-        item.x -= activeSpeed;
-
-        if (item.type === 'coin') item.rot += 0.12;
-        else item.floatPhase += 0.08;
-
-        const cx = player.x + player.radius;
-        const cy = player.y + player.radius;
-        const ix = item.x + item.w / 2;
-        const iy = item.y + item.h / 2 + (item.floatPhase ? Math.sin(item.floatPhase) * 5 : 0);
-        const dist = Math.hypot(cx - ix, cy - iy);
-
-        if (dist < player.radius + 14) {
-          if (item.type === 'coin') {
-            coins += 1;
-            distance += 80;
-            coinElem.innerText = coins;
-            sfxCoin();
-            for (let k = 0; k < 8; k++) {
-              particles.push({
-                type: 'spark',
-                x: ix,
-                y: iy,
-                vx: (Math.random() - 0.5) * 8,
-                vy: (Math.random() - 0.5) * 8,
-                size: 4,
-                color: '#ffd32a',
-                life: 1
-              });
-            }
-          } else if (item.type === 'shield') {
-            player.hasShield = true;
-            sfxShield();
-            for (let k = 0; k < 12; k++) {
-              particles.push({
-                type: 'spark',
-                x: ix,
-                y: iy,
-                vx: (Math.random() - 0.5) * 9,
-                vy: (Math.random() - 0.5) * 9,
-                size: 4,
-                color: '#00f2fe',
-                life: 1
-              });
-            }
-          } else if (item.type === 'boost') {
-            player.boostTimer = 240;
-            sfxShield();
-          }
-          items.splice(i, 1);
-          continue;
-        }
-
-        if (item.x + item.w < -30) items.splice(i, 1);
-      }
-
-      // Update Obstacles
+      // Obstacles loop
       for (let i = obstacles.length - 1; i >= 0; i--) {
         const obs = obstacles[i];
-        const moveSpeed = activeSpeed + (obs.extraSpeed || 0);
-        obs.x -= moveSpeed;
+        obs.x -= currentSpeed;
 
-        if (obs.type === 'laser_drone' || obs.type === 'neon_bird') {
-          obs.phase += 0.25;
-        } else if (obs.type === 'cyber_wheel') {
-          obs.rot -= 0.22;
+        if (obs.type === 'bird') {
+          obs.wingPhase += 0.22;
         }
 
         if (checkCollision(player, obs)) {
-          if (player.boostTimer > 0) {
-            sfxHit();
-            for (let k = 0; k < 15; k++) {
-              particles.push({
-                type: 'spark',
-                x: obs.x + obs.w / 2,
-                y: obs.y + obs.h / 2,
-                vx: (Math.random() - 0.5) * 12,
-                vy: (Math.random() - 0.5) * 12,
-                size: 5,
-                color: '#ff0844',
-                life: 1
-              });
-            }
-            obstacles.splice(i, 1);
-            continue;
+          sfxHit();
+          state = 'GAMEOVER';
+          if (score > hiScore) {
+            hiScore = score;
+            localStorage.setItem('pakijangan_dino_hi', hiScore);
+            hiScoreElem.innerText = String(hiScore).padStart(5, '0');
           }
-
-          if (player.hasShield) {
-            player.hasShield = false;
-            player.invulnerableTimer = 40;
-            sfxHit();
-            for (let k = 0; k < 18; k++) {
-              particles.push({
-                type: 'spark',
-                x: player.x + player.radius,
-                y: player.y + player.radius,
-                vx: (Math.random() - 0.5) * 10,
-                vy: (Math.random() - 0.5) * 10,
-                size: 4,
-                color: '#00f2fe',
-                life: 1
-              });
-            }
-            obstacles.splice(i, 1);
-            continue;
-          }
-
-          if (player.invulnerableTimer <= 0) {
-            sfxHit();
-            state = 'GAMEOVER';
-            if (score > hiScore) {
-              hiScore = score;
-              localStorage.setItem('pakijangan_hi', hiScore);
-              hiScoreElem.innerText = String(hiScore).padStart(5, '0');
-            }
-            break;
-          }
+          break;
         }
 
-        if (obs.x + obs.w < -40) obstacles.splice(i, 1);
-      }
-
-      // Particles
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        if (p.type === 'ring') {
-          p.radius += 2.0;
-          p.life -= 0.05;
-        } else {
-          p.x += p.vx || 0;
-          p.y += p.vy || 0;
-          p.life -= 0.04;
-        }
-        if (p.life <= 0) particles.splice(i, 1);
+        if (obs.x + obs.w < -30) obstacles.splice(i, 1);
       }
     }
 
-    // Render Canvas
     function draw() {
-      // Background Cyber Synthwave Gradient
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      bgGrad.addColorStop(0, '#0d1020');
-      bgGrad.addColorStop(0.65, '#161936');
-      bgGrad.addColorStop(1, '#05070e');
-      ctx.fillStyle = bgGrad;
+      // Flat Clean White Background
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Distant Stars / Stardust
-      stars.forEach(s => {
-        ctx.fillStyle = `rgba(255, 255, 255, ${0.4 + Math.sin(gameTime * 0.05 + s.alpha * 10) * 0.3})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-        ctx.fill();
+      // Pixel Clouds (Chrome Dino Style)
+      ctx.fillStyle = '#dcdcdc';
+      clouds.forEach(c => {
+        ctx.fillRect(c.x, c.y, 44, 12);
+        ctx.fillRect(c.x + 8, c.y - 6, 26, 6);
+        ctx.fillRect(c.x + 16, c.y - 10, 14, 4);
       });
 
-      // Neon Sun / Moon in Background
-      const sunGrad = ctx.createRadialGradient(canvas.width / 2, groundY - 70, 10, canvas.width / 2, groundY - 70, 70);
-      sunGrad.addColorStop(0, 'rgba(255, 8, 68, 0.4)');
-      sunGrad.addColorStop(0.5, 'rgba(255, 177, 153, 0.15)');
-      sunGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = sunGrad;
-      ctx.beginPath();
-      ctx.arc(canvas.width / 2, groundY - 70, 70, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Cyber City Silhouettes
-      cityTowers.forEach(t => {
-        ctx.fillStyle = t.color;
-        ctx.fillRect(t.x, groundY - t.h, t.w, t.h);
-        if (t.windows) {
-          ctx.fillStyle = 'rgba(0, 242, 254, 0.25)';
-          for (let wy = groundY - t.h + 10; wy < groundY - 10; wy += 14) {
-            ctx.fillRect(t.x + 8, wy, 4, 6);
-            ctx.fillRect(t.x + t.w - 12, wy, 4, 6);
-          }
-        }
-      });
-
-      // Neon Grid Ground Horizon
-      ctx.strokeStyle = '#00f2fe';
-      ctx.lineWidth = 2.5;
-      ctx.shadowColor = '#00f2fe';
-      ctx.shadowBlur = 10;
+      // Horizon Line
+      ctx.strokeStyle = '#535353';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
       ctx.lineTo(canvas.width, groundY);
       ctx.stroke();
-      ctx.shadowBlur = 0;
 
-      // Perspective Speed Lines on Floor
-      const floorGrad = ctx.createLinearGradient(0, groundY, 0, canvas.height);
-      floorGrad.addColorStop(0, 'rgba(0, 242, 254, 0.15)');
-      floorGrad.addColorStop(1, 'rgba(255, 8, 68, 0.05)');
-      ctx.fillStyle = floorGrad;
-      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
-
-      // Floor grid moving lines
-      ctx.strokeStyle = 'rgba(0, 242, 254, 0.35)';
-      ctx.lineWidth = 1.5;
-      const shift = (distance * 1.2) % 40;
-      for (let x = -shift; x < canvas.width; x += 40) {
-        ctx.beginPath();
-        ctx.moveTo(x, groundY);
-        ctx.lineTo(x - 20, canvas.height);
-        ctx.stroke();
-      }
-
-      // Draw Items (Neon Coin & Powerups)
-      items.forEach(it => {
-        const iy = it.y + (it.floatPhase ? Math.sin(it.floatPhase) * 5 : 0);
-        if (it.type === 'coin') {
-          ctx.save();
-          ctx.translate(it.x + it.w / 2, iy + it.h / 2);
-          ctx.scale(Math.cos(it.rot), 1);
-          ctx.fillStyle = '#ffd32a';
-          ctx.shadowColor = '#ffd32a';
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(0, 0, 11, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = '#fff';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.fillStyle = '#000';
-          ctx.font = '900 11px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('P', 0, 4);
-          ctx.restore();
-        } else if (it.type === 'shield') {
-          ctx.save();
-          ctx.translate(it.x + it.w / 2, iy + it.h / 2);
-          ctx.fillStyle = '#00f2fe';
-          ctx.shadowColor = '#00f2fe';
-          ctx.shadowBlur = 12;
-          ctx.beginPath();
-          ctx.arc(0, 0, 13, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#000';
-          ctx.font = '13px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('🛡️', 0, 5);
-          ctx.restore();
-        } else if (it.type === 'boost') {
-          ctx.save();
-          ctx.translate(it.x + it.w / 2, iy + it.h / 2);
-          ctx.fillStyle = '#ff0844';
-          ctx.shadowColor = '#ff0844';
-          ctx.shadowBlur = 14;
-          ctx.beginPath();
-          ctx.arc(0, 0, 13, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#fff';
-          ctx.font = '13px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('🔥', 0, 5);
-          ctx.restore();
-        }
+      // Ground bumps/dots
+      ctx.fillStyle = '#888888';
+      groundBumps.forEach(g => {
+        ctx.fillRect(g.x, groundY + g.offsetY, g.len, 2);
       });
 
-      // Draw Obstacles
+      // Running dusts
+      ctx.fillStyle = '#aaaaaa';
+      dusts.forEach(d => {
+        ctx.fillRect(d.x, d.y, d.size, d.size);
+      });
+
+      // Draw Obstacles (Dino Pixel Artwork)
+      ctx.fillStyle = '#535353';
       obstacles.forEach(obs => {
-        if (obs.type === 'crystal_spike') {
-          // Glowing Neon Crystals
-          ctx.save();
-          ctx.fillStyle = '#ff0844';
-          ctx.strokeStyle = '#ffb199';
-          ctx.lineWidth = 2;
-          ctx.shadowColor = '#ff0844';
-          ctx.shadowBlur = 12;
+        if (obs.type === 'cactus') {
+          const stepW = obs.isLarge ? 18 : 14;
           for (let k = 0; k < obs.count; k++) {
-            const ox = obs.x + k * 20;
-            const oy = groundY;
-            const oh = obs.h;
-            ctx.beginPath();
-            ctx.moveTo(ox, oy);
-            ctx.lineTo(ox + 9, oy - oh);
-            ctx.lineTo(ox + 18, oy);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
+            const ox = obs.x + k * (stepW + 3);
+            const oy = groundY - obs.h;
+            // Main Stem
+            ctx.fillRect(ox + 4, oy, 6, obs.h);
+            // Top Cap
+            ctx.fillRect(ox + 5, oy - 2, 4, 2);
+            // Left Branch
+            ctx.fillRect(ox, oy + (obs.isLarge ? 12 : 8), 4, (obs.isLarge ? 14 : 10));
+            ctx.fillRect(ox, oy + (obs.isLarge ? 10 : 6), 4, 2);
+            ctx.fillRect(ox + 2, oy + (obs.isLarge ? 22 : 16), 3, 3);
+            // Right Branch
+            ctx.fillRect(ox + 10, oy + (obs.isLarge ? 16 : 12), 4, (obs.isLarge ? 14 : 10));
+            ctx.fillRect(ox + 10, oy + (obs.isLarge ? 14 : 10), 4, 2);
+            ctx.fillRect(ox + 8, oy + (obs.isLarge ? 26 : 20), 3, 3);
           }
-          ctx.restore();
-        } else if (obs.type === 'cyber_wheel') {
-          // Rolling Spiked Wheel
-          ctx.save();
-          ctx.translate(obs.x + obs.radius, obs.y + obs.radius);
-          ctx.rotate(obs.rot);
-          ctx.fillStyle = '#ff4757';
-          ctx.shadowColor = '#ff4757';
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(0, 0, obs.radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = '#fff';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          // Spikes
-          ctx.fillStyle = '#fff';
-          for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
-            ctx.fillRect(Math.cos(a) * (obs.radius - 2), Math.sin(a) * (obs.radius - 2), 5, 5);
-          }
-          ctx.restore();
-        } else if (obs.type === 'laser_drone') {
-          // Flying Laser Drone
-          ctx.save();
-          ctx.fillStyle = '#ff0844';
-          ctx.shadowColor = '#ff0844';
-          ctx.shadowBlur = 12;
-          ctx.fillRect(obs.x + 6, obs.y + 4, 24, 8);
-          ctx.fillStyle = '#00f2fe';
-          ctx.beginPath();
-          ctx.arc(obs.x + 18, obs.y + 8, 4, 0, Math.PI * 2);
-          ctx.fill();
-          // Laser Ray underneath
-          ctx.strokeStyle = 'rgba(255, 8, 68, 0.6)';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(obs.x, obs.y - 2, obs.w, obs.h + 4);
-          ctx.restore();
-        } else if (obs.type === 'neon_bird') {
-          // Cyber Pterodactyl
-          ctx.save();
-          const wingUp = Math.sin(obs.phase) > 0;
-          ctx.fillStyle = '#00f2fe';
-          ctx.shadowColor = '#00f2fe';
-          ctx.shadowBlur = 10;
-          ctx.fillRect(obs.x + 10, obs.y + 6, 18, 6);
-          ctx.fillRect(obs.x + 2, obs.y + 4, 8, 4);
-          if (wingUp) {
-            ctx.fillRect(obs.x + 12, obs.y - 8, 12, 14);
-          } else {
-            ctx.fillRect(obs.x + 12, obs.y + 8, 12, 14);
-          }
-          ctx.restore();
-        } else if (obs.type === 'neon_barrier') {
-          // Cyber Barrier
-          ctx.save();
-          ctx.fillStyle = 'rgba(255, 8, 68, 0.85)';
-          ctx.strokeStyle = '#00f2fe';
-          ctx.lineWidth = 2;
-          ctx.shadowColor = '#ff0844';
-          ctx.shadowBlur = 14;
-          ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
-          ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
+        } else if (obs.type === 'bird') {
+          // Pixel Pterodactyl
+          const wingUp = Math.sin(obs.wingPhase) > 0;
+          const fx = obs.x;
+          const fy = obs.y;
+          // Body
+          ctx.fillRect(fx + 8, fy + 8, 16, 6);
+          // Head & Beak
+          ctx.fillRect(fx + 2, fy + 6, 8, 4);
+          ctx.fillRect(fx, fy + 7, 3, 2);
+          // Eye (white pixel)
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(obs.x + 8, obs.y + 6, 8, obs.h - 12);
-          ctx.fillRect(obs.x + 24, obs.y + 6, 8, obs.h - 12);
-          ctx.fillRect(obs.x + 40, obs.y + 6, 6, obs.h - 12);
-          ctx.restore();
+          ctx.fillRect(fx + 5, fy + 7, 2, 2);
+          ctx.fillStyle = '#535353';
+          // Wings
+          if (wingUp) {
+            ctx.fillRect(fx + 10, fy - 4, 10, 12);
+            ctx.fillRect(fx + 12, fy - 8, 6, 4);
+          } else {
+            ctx.fillRect(fx + 10, fy + 8, 10, 12);
+            ctx.fillRect(fx + 12, fy + 16, 6, 4);
+          }
         }
       });
 
-      // Draw Particles
-      particles.forEach(p => {
-        if (p.type === 'ring') {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.strokeStyle = p.color;
-          ctx.lineWidth = 3 * p.life;
-          ctx.stroke();
-          ctx.restore();
-        } else {
-          ctx.save();
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = p.life;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      });
-
-      // Draw Player
+      // Draw Rolling Player
       player.draw();
 
-      // UI Overlays (Glass Card Popups)
+      // UI Overlays (Pixel Classic)
       if (state === 'START') {
-        ctx.save();
-        ctx.fillStyle = 'rgba(7, 9, 19, 0.82)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Glass Card Box
-        const boxW = 540, boxH = 220;
-        const boxX = (canvas.width - boxW) / 2, boxY = (canvas.height - boxH) / 2;
-        ctx.fillStyle = 'rgba(18, 22, 38, 0.9)';
-        ctx.strokeStyle = 'rgba(0, 242, 254, 0.4)';
-        ctx.lineWidth = 2;
-        ctx.shadowColor = '#00f2fe';
-        ctx.shadowBlur = 20;
-        roundRect(ctx, boxX, boxY, boxW, boxH, 18, true, true);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#535353';
+        ctx.font = '13px "Press Start 2P", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('PAKIJANGAN RUNNER', canvas.width / 2, boxY + 50);
+        ctx.fillText('PAKIJANGAN RUNNER', canvas.width / 2, 110);
 
-        ctx.font = '700 13px "Space Grotesk", sans-serif';
-        ctx.fillStyle = '#00f2fe';
-        ctx.fillText('TAP TOMBOL ATAU SCREEN UNTUK MULAI', canvas.width / 2, boxY + 95);
-
-        ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-        ctx.fillText('🚀 Double Jump (Tap 2x Lompat) &bull; 🛡️ Tahan Duck untuk Laser Rendah', canvas.width / 2, boxY + 140);
-        ctx.fillText('🪙 Kumpulkan Koin & Dapatkan Shield Pelindung!', canvas.width / 2, boxY + 168);
-        ctx.restore();
+        ctx.font = '10px "Press Start 2P", monospace';
+        ctx.fillStyle = '#757575';
+        ctx.fillText('TEKAN SPASI / TAP UNTUK MULAI', canvas.width / 2, 160);
       } else if (state === 'GAMEOVER') {
-        ctx.save();
-        ctx.fillStyle = 'rgba(7, 9, 19, 0.85)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const boxW = 460, boxH = 210;
-        const boxX = (canvas.width - boxW) / 2, boxY = (canvas.height - boxH) / 2;
-        ctx.fillStyle = 'rgba(24, 18, 30, 0.95)';
-        ctx.strokeStyle = 'rgba(255, 8, 68, 0.5)';
-        ctx.lineWidth = 2;
-        ctx.shadowColor = '#ff0844';
-        ctx.shadowBlur = 25;
-        roundRect(ctx, boxX, boxY, boxW, boxH, 18, true, true);
-
-        ctx.fillStyle = '#ff0844';
-        ctx.font = '900 28px "Space Grotesk", sans-serif';
+        ctx.fillStyle = '#535353';
+        ctx.font = '16px "Press Start 2P", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('GAME OVER', canvas.width / 2, boxY + 54);
+        ctx.fillText('G A M E  O V E R', canvas.width / 2, 105);
 
-        ctx.fillStyle = '#ffd32a';
-        ctx.font = '700 16px "Space Grotesk", sans-serif';
-        ctx.fillText(`SKOR: ${score}   •   KOIN: ${coins}`, canvas.width / 2, boxY + 105);
+        // Restart Icon (Circle arrow)
+        const rx = canvas.width / 2;
+        const ry = 150;
+        ctx.beginPath();
+        ctx.arc(rx, ry, 16, 0.4 * Math.PI, 1.8 * Math.PI);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#535353';
+        ctx.stroke();
+        // Arrow head
+        ctx.fillStyle = '#535353';
+        ctx.beginPath();
+        ctx.moveTo(rx + 16, ry - 4);
+        ctx.lineTo(rx + 10, ry + 4);
+        ctx.lineTo(rx + 22, ry + 4);
+        ctx.fill();
 
-        ctx.fillStyle = '#00f2fe';
-        ctx.font = '700 13px "Space Grotesk", sans-serif';
-        ctx.fillText('TAP UNTUK MAIN LAGI', canvas.width / 2, boxY + 155);
-        ctx.restore();
+        ctx.font = '9px "Press Start 2P", monospace';
+        ctx.fillStyle = '#757575';
+        ctx.fillText('TAP UNTUK MAIN LAGI', canvas.width / 2, 195);
       }
-    }
-
-    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.lineTo(x + width - radius, y);
-      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-      ctx.lineTo(x + width, y + height - radius);
-      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-      ctx.lineTo(x + radius, y + height);
-      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-      ctx.lineTo(x, y + radius);
-      ctx.quadraticCurveTo(x, y, x + radius, y);
-      ctx.closePath();
-      if (fill) ctx.fill();
-      if (stroke) ctx.stroke();
     }
 
     function gameLoop() {
@@ -1269,7 +678,7 @@
     }
 
     // Input Handling
-    function triggerJump() {
+    function handleJump() {
       initAudio();
       if (state === 'START' || state === 'GAMEOVER') {
         restartGame();
@@ -1278,16 +687,17 @@
       }
     }
 
-    function setDuck(isDucking) {
+    function handleDuck(isDucking) {
       if (state === 'RUNNING') {
         player.isDucking = isDucking;
       }
     }
 
+    // Buttons
     btnJump.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       btnJump.classList.add('active');
-      triggerJump();
+      handleJump();
     });
     btnJump.addEventListener('pointerup', () => btnJump.classList.remove('active'));
     btnJump.addEventListener('pointercancel', () => btnJump.classList.remove('active'));
@@ -1295,39 +705,40 @@
     btnDuck.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       btnDuck.classList.add('active');
-      setDuck(true);
+      handleDuck(true);
     });
     btnDuck.addEventListener('pointerup', () => {
       btnDuck.classList.remove('active');
-      setDuck(false);
+      handleDuck(false);
     });
     btnDuck.addEventListener('pointercancel', () => {
       btnDuck.classList.remove('active');
-      setDuck(false);
+      handleDuck(false);
     });
 
-    arenaContainer.addEventListener('pointerdown', (e) => {
+    stage.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      triggerJump();
+      handleJump();
     });
 
+    // Keyboard
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space' || e.code === 'ArrowUp') {
         e.preventDefault();
-        triggerJump();
+        handleJump();
       } else if (e.code === 'ArrowDown') {
         e.preventDefault();
-        setDuck(true);
+        handleDuck(true);
       }
     });
 
     window.addEventListener('keyup', (e) => {
       if (e.code === 'ArrowDown') {
-        setDuck(false);
+        handleDuck(false);
       }
     });
 
-    initBackground();
+    initEnvironment();
     requestAnimationFrame(gameLoop);
   </script>
 </body>
